@@ -1,0 +1,13 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.sqlite3
+**/.local_secret
+**/DEMO_HESAPLARI.txt
+**/.coverage*
+**/htmlcov
+**/yedekler
+frontend/dist
+docs/verification
+.env
+.git

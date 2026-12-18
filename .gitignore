@@ -1,0 +1,15 @@
+.env
+**/.local_secret
+**/DEMO_HESAPLARI.txt
+**/*.sqlite3
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.coverage*
+**/htmlcov/
+**/staticfiles/
+**/yedekler/
+frontend/dist/
+*.data-bundle.json
+*.data-bundle.sha256

@@ -1,0 +1,15 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> talep-test-frontend@3.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.31 kB
+dist/assets/index-DETHuHls.css   23.24 kB │ gzip:  6.11 kB
+dist/assets/index-TQQuFCCz.js   283.89 kB │ gzip: 85.82 kB
+
+✓ built in 200ms

@@ -1,0 +1,59 @@
+İŞ TALEBİ VE TEST SÜREÇLERİ YÖNETİM SİSTEMİ · V2
+
+Bu sürümde eklenenler:
+1. Türkçe / English arayüz ve giriş ekranında dil seçimi
+2. İş kuralları, varsayımlar, bağımlılıklar ve risk/önlem alanları
+3. Talep üzerinde ekip yorumları
+4. Gereksinim-test-hata izlenebilirlik raporu ve matris CSV çıktısı
+5. Yeni testlerde, test anındaki analiz bilgilerinin de saklanması
+6. Eski sürümden kayıt ve hesap aktarım aracı
+
+DAHA ÖNCEKİ SÜRÜMÜ KULLANIYORSAN
+
+1. ZIP'e sağ tıkla > Tümünü ayıkla. Eski proje klasörünün üzerine yazma.
+2. Eski uygulamayı çalıştıran siyah pencerede Ctrl+C ile sunucuyu durdur.
+3. Eski projede BASLAT'ın bulunduğu klasörü aç. Üstteki adres çubuğuna
+   tıklayıp klasör yolunu kopyala.
+4. Yeni bitirme_projesi_v2 klasöründe VERILERI_AKTAR.bat dosyasını çalıştır.
+5. Sorulduğunda eski klasör yolunu yapıştırıp Enter'a bas.
+6. Aktarım başarılıysa yeni klasörde BASLAT.bat dosyasını çalıştır.
+7. Tarayıcıda http://127.0.0.1:8000 adresini aç. Eski kullanıcı adı ve
+   parolanla giriş yapabilirsin.
+
+ÖNEMLİ: Aktarımı V2'yi ilk defa başlatmadan önce yap. Yeni klasörde dolu
+bir veritabanı varsa aktarım aracı üzerine yazmaz. Eski klasör korunur.
+
+SIFIRDAN KURULUM
+
+Eski kayıtları taşımak istemiyorsan yeni klasörde BASLAT.bat dosyasına
+çift tıkla. İlk kurulum internet ister. Oluşan DEMO_HESAPLARI.txt içindeki
+analist hesabıyla giriş yap. Uygulama açıkken siyah pencere açık kalsın.
+
+YENİ BÖLÜMLER NEREDE?
+
+İş talepleri > bir talep seç:
+- Ayrıntılı analiz: Yeni analiz alanları burada görülür.
+- Analiz alanlarını düzenle: Analist veya yönetici düzenleyebilir.
+- Ekip yorumları: Talebe erişimi olan kişi yorum ekleyebilir.
+- İzlenebilirlik raporu: Gereksinim, senaryo, sonuç ve hatalar tek tabloda.
+  Raporu CSV indirebilir veya Ctrl+P ile PDF kaydedebilirsin.
+
+Analiz değişikliği testleri geçersiz kılar. Yorum eklemek test sonucunu
+geçersiz kılmaz. Testleri hedef uygulamada sen yapar, sonuçları buraya
+yazarsın; bu uygulama dış uygulamada otomatik test çalıştırmaz.
+
+KONTROL VE DEMO
+
+Otomatik testler için KONTROL.bat dosyasını çalıştır.
+Hoca için gösterim sırası docs/DEMO_PROVASI.md içindedir.
+Teknik açıklama README.md ve docs/TEKNIK_NOTLAR.md içindedir.
+Doğrulama ve ortam sınırları docs/DOGRULAMA.md içinde açıklanır.
+
+Uygulamayı durdurmak: Ctrl+C
+Yeniden açmak: Bu V2 klasöründeki BASLAT.bat
+Port kullanımda: Eski sunucunun durduğunu kontrol et.
+
+DİL NASIL DEĞİŞİR?
+Üst çubukta Dil / Language listesinden Türkçe veya English seçip
+Uygula / Apply düğmesine bas. Talep ve yorum metinleri kendi dilinde
+saklanır. Sistem ekranları ve rapor başlıkları seçilen dilde gösterilir.

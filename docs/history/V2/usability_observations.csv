@@ -1,0 +1,1 @@
+participant_id,task_id,completed_unassisted,completed_with_help,duration_seconds,time_limit_reached,error_count,help_count,observation,participant_comment

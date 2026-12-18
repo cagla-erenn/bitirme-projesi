@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-13",
+  "method": "Live browser form submissions against an isolated seeded Django database",
+  "browser": "151.0.7922.34",
+  "platform": "Linux",
+  "records": "Fictional demo data",
+  "actions": [
+    "Developer submitted a correction",
+    "Analyst recorded a linked Passed retest",
+    "Analyst completed the request",
+    "Analyst changed requirement acceptance criteria",
+    "Analyst attempted completion again"
+  ],
+  "before": {
+    "columns": [
+      "G-1 · E-posta boşken kaydetmeGüncel gereksinim v1",
+      "TS-1 · E-posta boşken kaydetmeGüncel senaryo v1",
+      "Geçti",
+      "TÇ-3Geçti · G v1 / TS v113.12.2026 13:36",
+      "H-1 KapalıKapatan test: TÇ-3"
+    ],
+    "left": {
+      "x": 150,
+      "y": 660,
+      "width": 807,
+      "height": 140
+    },
+    "right": {
+      "x": 956,
+      "y": 660,
+      "width": 344,
+      "height": 140
+    },
+    "request_status": "Rapor zamanı: 13.12.2026 13:36 · Talep durumu: Tamamlandı"
+  },
+  "after": {
+    "columns": [
+      "G-1 · E-posta boşken kaydetmeGüncel gereksinim v2",
+      "TS-1 · E-posta boşken kaydetmeGüncel senaryo v1",
+      "Yeniden test gerekli",
+      "TÇ-3Geçti · G v1 / TS v113.12.2026 13:36",
+      "H-1 Açık"
+    ],
+    "left": {
+      "x": 150,
+      "y": 660,
+      "width": 843,
+      "height": 138
+    },
+    "right": {
+      "x": 992,
+      "y": 660,
+      "width": 308,
+      "height": 138
+    },
+    "request_status": "Rapor zamanı: 13.12.2026 13:36 · Talep durumu: Testte"
+  },
+  "original_acceptance_criteria": "E-posta girilmeden müşteri kaydı oluşturulamaz.",
+  "revised_acceptance_criteria": "E-posta girilmeden müşteri kaydı oluşturulamaz. E-posta yalnızca boşluk içeriyorsa da kayıt işlemi engellenmelidir.",
+  "completion_rejection_messages": "TS-1: Yeniden test gerekli.\nAçık veya yeniden test bekleyen hatalar var.",
+  "case_capture": {
+    "x": 28,
+    "y": 204,
+    "width": 894,
+    "height": 441
+  },
+  "defect_capture": {
+    "x": 28,
+    "y": 273,
+    "width": 894,
+    "height": 414
+  },
+  "overview_capture": {
+    "x": 28,
+    "y": 168,
+    "width": 894,
+    "height": 667
+  },
+  "database_checks": {
+    "request_status": "testing",
+    "requirement_version": 2,
+    "case_version": 1,
+    "latest_run_id": 3,
+    "run_requirement_version": 1,
+    "run_case_version": 1,
+    "snapshot_retains_original_acceptance_criteria": true,
+    "defect_status": "open",
+    "closed_by_run_id": null,
+    "completion_issues": [
+      "TS-1: Yeniden test gerekli.",
+      "Açık veya yeniden test bekleyen hatalar var."
+    ]
+  }
+}

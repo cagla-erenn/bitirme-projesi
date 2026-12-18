@@ -1,0 +1,15 @@
+TALEP & TEST V3 - 18 ARALIK 2026
+
+1. ZIP'i yeni klasore ayikla. Eski projenin uzerine ayiklama.
+2. Eski verin gerekiyorsa ILK BASLATMADAN ONCE ESKI_VERILERI_AKTAR.bat calistir.
+   Eski db.sqlite3 dosyasinin bulundugu bitirme_projesi_v2 klasorunu sec.
+3. Ana klasordeki BASLAT.bat dosyasini calistir. Python 3.12/3.13 gerekir.
+4. V3 adresi: http://127.0.0.1:8000/app/
+5. Hesaplar: backend/DEMO_HESAPLARI.txt. Aktarilmis parolalar korunur.
+6. Komut penceresi acik kalmali. Durdurmak: Ctrl+C.
+
+Hazir arayuz pakette bulunur. Node.js calistirmak icin gerekmez.
+Ilk Python bagimlilik kurulumunda internet gerekir.
+Port hatasinda eski sunucuyu Ctrl+C ile durdur; ayni portta iki sunucu acma.
+PostgreSQL/HTTPS/sunucu kurulumu: README.md ve deploy/README.md.
+Guncel test kanitlari: docs/DOGRULAMA_V3.md. Tez bu pakette guncellenmedi.

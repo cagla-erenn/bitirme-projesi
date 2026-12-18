@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "source_unchanged": true,
+  "all_original_counts_preserved": true,
+  "counts": {
+    "auth_user": 4,
+    "workflow_workrequest": 3,
+    "workflow_requirement": 2,
+    "workflow_testcase": 2,
+    "workflow_testexecution": 2,
+    "workflow_defect": 1,
+    "workflow_activitylog": 21,
+    "workflow_requestcomment": 2
+  },
+  "existing_active_records_owners_backfilled": 2
+}

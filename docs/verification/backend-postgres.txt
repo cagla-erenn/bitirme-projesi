@@ -1,0 +1,13 @@
+Creating test database for alias 'default'...
+/workspace/scratch/2d754e36c854/tmp/v3_venv/lib/python3.13/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /workspace/scratch/2d754e36c854/output/bitirme_projesi_v3/backend/staticfiles/
+  mw_instance = middleware(adapted_handler)
+........................................................................................................
+----------------------------------------------------------------------
+Ran 104 tests in 26.146s
+
+OK
+Destroying test database for alias 'default'...
+Found 104 test(s).
+System check identified no issues (0 silenced).
+SQLite to PostgreSQL data-move verification passed.
+Two-instance HTTPS, shared-session and concurrency checks passed.

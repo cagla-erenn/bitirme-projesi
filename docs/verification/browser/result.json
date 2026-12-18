@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "browser_version": "158.0.8127.107",
+  "checks": [
+    "login",
+    "live dashboard",
+    "request-case-execution navigation",
+    "person-specific developer fix",
+    "linked passing retest",
+    "completion",
+    "requirement change invalidates result",
+    "closed defect reopens",
+    "completion rejected",
+    "dynamic request creation",
+    "analysis claim",
+    "mobile viewport without overflow",
+    "no JavaScript page errors"
+  ]
+}

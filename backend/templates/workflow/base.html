@@ -1,0 +1,22 @@
+{% load i18n %}
+{% load static %}
+<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% translate "Talep ve Test Yönetimi" %}{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'style.css' %}"></head>
+<body>
+<a class="skip" href="#main">{% translate "İçeriğe geç" %}</a>
+<header class="topbar"><div class="brand"><span class="brand-mark">{% translate "T" %}</span><a href="{% url 'workflow:dashboard' %}">{% translate "Talep & Test" %}<span>{% translate "Süreç Yönetim Sistemi · V2" %}</span></a></div>
+<form method="post" action="{% url 'set_language' %}" class="language-form">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><label for="language">{% translate "Dil" %}</label><select name="language" id="language" aria-label="{% translate 'Dil seçimi' %}"><option value="tr" {% if LANGUAGE_CODE == 'tr' %}selected{% endif %}>Türkçe</option><option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>English</option></select><button class="language-button">{% translate "Uygula" %}</button></form>
+{% if user.is_authenticated %}<nav aria-label="{% translate 'Ana menü' %}">
+<a href="{% url 'workflow:dashboard' %}">{% translate "Genel bakış" %}</a><a href="{% url 'workflow:request_list' %}">{% translate "İş talepleri" %}</a><a href="{% url 'workflow:defect_list' %}">{% translate "Hata kayıtları" %}</a>
+{% if is_manager %}<a href="{% url 'workflow:user_list' %}">{% translate "Kullanıcılar" %}</a>{% endif %}</nav>
+<div class="account"><span>{{ user.get_full_name|default:user.username }}<small>{{ role_label }}</small></span><a href="{% url 'password_change' %}">{% translate "Şifre" %}</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link-button">{% translate "Çıkış" %}</button></form></div>{% endif %}</header>
+<main id="main" class="container">
+{% if messages %}<div aria-live="polite">{% for message in messages %}<div class="alert {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}</main>
+<footer>{% translate "İş Talebi ve Test Süreçleri Yönetim Sistemi · Bitirme projesi · V2" %}</footer>
+</body></html>

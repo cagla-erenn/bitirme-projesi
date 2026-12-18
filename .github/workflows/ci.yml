@@ -1,0 +1,47 @@
+name: CI - backend, PostgreSQL, frontend, browser
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: talep_ci
+          POSTGRES_PASSWORD: ephemeral-ci-only
+          POSTGRES_DB: talep_ci
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U talep_ci" --health-interval 5s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r backend/requirements-e2e.txt
+      - run: npm ci
+        working-directory: frontend
+      - run: npm test && npm run build
+        working-directory: frontend
+      - run: python manage.py makemigrations --check --dry-run && python manage.py test --noinput
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql://talep_ci:ephemeral-ci-only@127.0.0.1:5432/talep_ci
+          DJANGO_SECRET_KEY: ephemeral-ci-only-key-do-not-deploy
+      - run: playwright install --with-deps chromium
+      - run: python scripts/browser_check.py
+      - run: docker compose --env-file .env.example config --quiet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-verification
+          path: docs/verification/browser

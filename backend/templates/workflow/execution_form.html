@@ -1,0 +1,3 @@
+{% extends 'workflow/form.html' %}
+{% load i18n %}
+{% block before_form %}<section class="card"><h2>{{ case.title }}</h2><div class="two-col"><div><h3>{% translate "Test adımları" %}</h3><div class="prose">{{ case.steps|linebreaksbr }}</div></div><div><h3>{% translate "Beklenen sonuç" %}</h3><div class="prose">{{ case.expected_result|linebreaksbr }}</div><p class="muted">{% translate "Senaryo v" %}{{ case.version }} {% translate "· Gereksinim v" %}{{ case.requirement.version }}</p></div></div></section>{% endblock %}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "source": "SQLite",
+  "target": "PostgreSQL",
+  "model_counts": {
+    "auth.group": 4,
+    "auth.user": 4,
+    "workflow.workrequest": 3,
+    "workflow.requestcomment": 2,
+    "workflow.requirement": 2,
+    "workflow.testcase": 2,
+    "workflow.testexecution": 2,
+    "workflow.defect": 1,
+    "workflow.activitylog": 23
+  },
+  "logical_sha256_equal": true,
+  "populated_target_rejected": true,
+  "sessions_and_private_credentials_not_exported": true
+}

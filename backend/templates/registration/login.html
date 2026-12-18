@@ -1,0 +1,11 @@
+{% extends 'workflow/base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Giriş · Talep ve Test" %}{% endblock %}
+{% block content %}
+<div class="login-layout"><section><p class="eyebrow">{% translate "TALEPTEN DOĞRULAMAYA" %}</p><h1>{% translate "İşin her adımı," %}<br>{% translate "tek bir yerde." %}</h1><p class="lead">{% translate "İş taleplerini, gereksinimleri, manuel test sonuçlarını ve hata kayıtlarını birbirine bağlayın." %}</p><div class="login-points"><span>{% translate "01 · Talebi tanımlayın" %}</span><span>{% translate "02 · Testi kaydedin" %}</span><span>{% translate "03 · Sonucu izleyin" %}</span></div></section>
+<section class="card login-card"><h2>{% translate "Hesabınıza giriş yapın" %}</h2><p class="muted">{% translate "Size tanımlanan kullanıcı adı ve şifreyi kullanın." %}</p>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button primary wide">{% translate "Giriş yap" %}</button></form>
+<p class="hint">{% translate "İlk kurulumdaki örnek hesaplar DEMO_HESAPLARI.txt dosyasına yazılır." %}</p></section></div>
+{% endblock %}

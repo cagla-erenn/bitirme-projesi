@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "tls_certificate_verified": true,
+  "hostname_verified": true,
+  "tls_scope": "localhost, Caddy internal CA trusted explicitly by test client; not a public certificate",
+  "instances": [
+    "verified-backend-1",
+    "verified-backend-2"
+  ],
+  "shared_session_on_both_instances": true,
+  "simultaneous_claim_http_statuses": [
+    200,
+    409
+  ],
+  "idempotent_create_same_id": true,
+  "simultaneous_edit_http_statuses": [
+    200,
+    409
+  ]
+}

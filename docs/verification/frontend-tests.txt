@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> talep-test-frontend@3.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/scratch/2d754e36c854/output/bitirme_projesi_v3/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:35:37
+   Duration  480ms (import 37%, tests 30%, transform 22%, worker 11%)
+

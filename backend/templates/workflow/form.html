@@ -1,0 +1,13 @@
+{% extends 'workflow/base.html' %}
+{% load i18n %}
+{% block title %}{{ title|default:_("Şifre değiştir") }} {% translate "· Talep ve Test" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">{% if item %}İT-{{ item.pk }} · {{ item.title }}{% else %}{% translate "İŞLEM" %}{% endif %}</p><h1>{{ title|default:_("Şifre değiştir") }}</h1></div></div>
+{% block before_form %}{% endblock %}
+<section class="card form-card">{% if note %}<p class="info">{{ note }}</p>{% endif %}
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}{% if field.is_hidden %}{{ field }}{{ field.errors }}{% else %}
+<div class="field">{{ field.label_tag }}{% if field.field.required %}<span class="required" aria-label="{% translate 'Zorunlu' %}"> *</span>{% endif %}{{ field }}{% if field.help_text %}<div class="hint">{{ field.help_text|safe }}</div>{% endif %}{{ field.errors }}</div>
+{% endif %}{% endfor %}
+<div class="actions"><button class="button primary" type="submit">{% translate "Kaydet" %}</button><a class="button" href="{{ cancel|default:'/' }}">{% translate "Vazgeç" %}</a></div></form></section>
+{% endblock %}

@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+*.sqlite3
+.local_secret
+DEMO_HESAPLARI.txt
+.coverage*
+htmlcov
+yedekler
+staticfiles
+docs
+.env*

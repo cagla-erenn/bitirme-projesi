@@ -1,0 +1,1081 @@
+# Generated from locale/en_messages.json by tools/compile_languages.py
+msgid ""
+msgstr "Project-Id-Version: Requests and Tests V2\nLanguage: en\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " Eski test sonuçları geçersiz kılındı."
+msgstr " Previous test results were marked out of date."
+
+msgid " H-{v0} için düzeltme #{v1}: {v2}"
+msgstr " Fix #{v1} for H-{v0}: {v2}"
+
+msgid "+ Gereksinim"
+msgstr "+ Requirement"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ Add user"
+
+msgid "+ Test senaryosu"
+msgstr "+ Test case"
+
+msgid "+ Yeni iş talebi"
+msgstr "+ New work request"
+
+msgid "+ Yeni talep"
+msgstr "+ New request"
+
+msgid "/ Senaryo v"
+msgstr "/ Case v"
+
+msgid "/ TS v"
+msgstr "/ TS v"
+
+msgid "/ v"
+msgstr "/ v"
+
+msgid "01 · Talebi tanımlayın"
+msgstr "01 · Define the request"
+
+msgid "02 · Testi kaydedin"
+msgstr "02 · Record the test"
+
+msgid "03 · Sonucu izleyin"
+msgstr "03 · Track the outcome"
+
+msgid "Ad"
+msgstr "First name"
+
+msgid "Ad Soyad"
+msgstr "Full name"
+
+msgid "Adımlar"
+msgstr "Steps"
+
+msgid "Aktif"
+msgstr "Active"
+
+msgid "Amaç"
+msgstr "Objective"
+
+msgid "Ana menü"
+msgstr "Main navigation"
+
+msgid "Analist / Test sorumlusu"
+msgstr "Analyst / Tester"
+
+msgid "Analiz alanlarını düzenle"
+msgstr "Edit analysis fields"
+
+msgid "Analizde"
+msgstr "In analysis"
+
+msgid "Analizdeki değişiklikler bağlı testlerin yeniden uygulanmasını gerektirir."
+msgstr "Changes to the analysis require the linked tests to be run again."
+
+msgid "Atanacak kişi aktif bir geliştirici olmalıdır."
+msgstr "The assignee must be an active developer."
+
+msgid "Atanan geliştirici"
+msgstr "Assigned developer"
+
+msgid "Atanmadı"
+msgstr "Unassigned"
+
+msgid "Ayrıntılı analiz"
+msgstr "Detailed analysis"
+
+msgid "Açık"
+msgstr "Open"
+
+msgid "Açık ve yeniden test bekleyen"
+msgstr "Open and awaiting retest"
+
+msgid "Açıklama"
+msgstr "Description"
+
+msgid "Bağımlılıklar"
+msgstr "Dependencies"
+
+msgid "Başarılı"
+msgstr "Passed"
+
+msgid "Başarılı yeniden test ile kapatıldı:"
+msgstr "Closed by a passing retest:"
+
+msgid "Başarısız"
+msgstr "Failed"
+
+msgid "Başlık"
+msgstr "Title"
+
+msgid "Başlık veya talep no"
+msgstr "Title or request number"
+
+msgid "Başlık, açıklama veya analiz kapsamı değişirse eski test sonuçları güncel kabul edilmez."
+msgstr "Changing the title, description or analysis makes previous test results out of date."
+
+msgid "Beklenen sonuç"
+msgstr "Expected result"
+
+msgid "Bu durum değişikliği için yetkiniz yok."
+msgstr "You do not have permission to change this status."
+
+msgid "Bu durum geçişine izin verilmiyor."
+msgstr "This status transition is not allowed."
+
+msgid "Bu eski sürüm test kaydında talep analizinin içerik kopyası bulunmuyor. Gereksinim ve senaryo geçmişi yukarıda korunur."
+msgstr "This V1 test record does not contain an analysis snapshot. Its requirement and test case history is preserved above."
+
+msgid "Bu gereksinime henüz test senaryosu bağlanmamış."
+msgstr "No test case has been linked to this requirement yet."
+
+msgid "Bu hata için geçerli bir yeniden test isteği yok."
+msgstr "There is no valid retest request for this defect."
+
+msgid "Bu işlem için yetkiniz yok"
+msgstr "You do not have permission to perform this action"
+
+msgid "Bu işlem için yetkiniz yok."
+msgstr "You do not have permission to perform this action."
+
+msgid "Bu rapor kayıtlı manuel test sonuçlarını özetler. Testin gerçek uygulamada doğru yapıldığına ilişkin bağımsız bir doğrulama değildir."
+msgstr "This report summarizes recorded manual test results. It is not an independent verification of how the test was performed in the target application."
+
+msgid "Bu talebe erişiminiz yok."
+msgstr "You do not have access to this request."
+
+msgid "CSV indir"
+msgstr "Download CSV"
+
+msgid "Dil"
+msgstr "Language"
+
+msgid "Dil seçimi"
+msgstr "Choose language"
+
+msgid "Durum"
+msgstr "Status"
+
+msgid "Durum geçişleri ve tamamlama koşulları sunucuda denetlenir."
+msgstr "Status transitions and completion rules are checked on the server."
+
+msgid "Durum: {v0} → {v1}."
+msgstr "Status: {v0} → {v1}."
+
+msgid "Düzeltme #"
+msgstr "Fix #"
+
+msgid "Düzeltme açıklaması"
+msgstr "Fix description"
+
+msgid "Düzeltme açıklaması zorunludur."
+msgstr "A fix description is required."
+
+msgid "Düzeltme bildir"
+msgstr "Submit fix"
+
+msgid "Düzeltme güncellenmiş. Sayfayı yenileyip güncel düzeltmeyi test edin."
+msgstr "The fix has changed. Refresh the page and test the current fix."
+
+msgid "Düzeltme notu hatayı kapatmaz. İlgili hata için yeni bir başarılı test sonucu kaydedilmelidir."
+msgstr "A fix note does not close a defect. A new passing retest linked to this defect is required."
+
+msgid "Düzeltme ve doğrulama"
+msgstr "Fix and verification"
+
+msgid "Düzeltme yeniden teste gönderildi. Hata testten sonra kapatılabilir."
+msgstr "The fix was submitted for retesting. The defect can be closed after a successful retest."
+
+msgid "Düzeltmeler ve yeniden test"
+msgstr "Fixes and retesting"
+
+msgid "Düzenle"
+msgstr "Edit"
+
+msgid "Düşük"
+msgstr "Low"
+
+msgid "Ekip yorumları"
+msgstr "Team comments"
+
+msgid "En son 100 işlem gösterilir. Kayıtlar uygulama üzerinden değiştirilemez."
+msgstr "The latest 100 actions are shown. History cannot be edited through the application."
+
+msgid "Engellendi"
+msgstr "Blocked"
+
+msgid "Eski sürüm"
+msgstr "Previous version"
+
+msgid "Eski sürüme ait sonuçlar başarılı sayılmaz. Geçmiş çalıştırmaların tamamı korunur."
+msgstr "Results for previous versions do not count as current passes. All previous executions are preserved."
+
+msgid "Filtrele"
+msgstr "Filter"
+
+msgid "G / TS sürümü"
+msgstr "G / TS version"
+
+msgid "G sürümü"
+msgstr "G version"
+
+msgid "G-{v0}: Gereksinim {v1} (v{v2})."
+msgstr "G-{v0}: Requirement {v1} (v{v2})."
+
+msgid "G-{v0}: {v1}. Beklenen sonuç, testin geçip geçmediğini değerlendirmek için kullanılır."
+msgstr "G-{v0}: {v1}. The expected result is used to evaluate whether the test passes."
+
+msgid "GENEL BAKIŞ"
+msgstr "OVERVIEW"
+
+msgid "GEREKSİNİM · TEST · HATA"
+msgstr "REQUIREMENT · TEST · DEFECT"
+
+msgid "Geliştirici"
+msgstr "Developer"
+
+msgid "Geliştirici ata"
+msgstr "Assign developer"
+
+msgid "Geliştirmede"
+msgstr "In development"
+
+msgid "Geliştirmeye geçmeden önce gereksinim ekleyin."
+msgstr "Add a requirement before moving to development."
+
+msgid "Genel bakış"
+msgstr "Overview"
+
+msgid "Genel bakışa dön"
+msgstr "Back to overview"
+
+msgid "Gereksinim"
+msgstr "Requirement"
+
+msgid "Gereksinim / Senaryo sürümü"
+msgstr "Requirement / Test case version"
+
+msgid "Gereksinim açıklaması"
+msgstr "Requirement description"
+
+msgid "Gereksinim değişmiş. Sayfayı yenileyin."
+msgstr "The requirement has changed. Refresh the page."
+
+msgid "Gereksinim güncellendiğinde sürümü artar; ilişkili senaryolar yeniden test edilmelidir."
+msgstr "Updating a requirement increases its version; linked cases must be tested again."
+
+msgid "Gereksinim kaydedildi."
+msgstr "The requirement was saved."
+
+msgid "Gereksinim no"
+msgstr "Requirement number"
+
+msgid "Gereksinim v"
+msgstr "Requirement v"
+
+msgid "Gereksinimi düzenle"
+msgstr "Edit requirement"
+
+msgid "Gereksinimler"
+msgstr "Requirements"
+
+msgid "Gereksinimlere bağlı"
+msgstr "Linked to requirements"
+
+msgid "Gereksinim–test–hata matrisi"
+msgstr "Requirement–test–defect matrix"
+
+msgid "Gerçekleşen sonuç"
+msgstr "Actual result"
+
+msgid "Geçmiş test sonuçları değiştirilemez. Yeni sonuç kaydedin."
+msgstr "Previous test results cannot be edited. Record a new execution."
+
+msgid "Geçti"
+msgstr "Passed"
+
+msgid "Giriş yap"
+msgstr "Sign in"
+
+msgid "Giriş · Talep ve Test"
+msgstr "Sign in · Requests & Tests"
+
+msgid "Görüntülenecek iş talebi bulunamadı."
+msgstr "No work requests found."
+
+msgid "Güncel başarılı senaryo"
+msgstr "Current passing cases"
+
+msgid "Güncel başarılı test"
+msgstr "Current passing tests"
+
+msgid "Güncel durum"
+msgstr "Current status"
+
+msgid "Güncel gereksinim v"
+msgstr "Current requirement v"
+
+msgid "Güncel senaryo v"
+msgstr "Current test case v"
+
+msgid "Güncel test özeti"
+msgstr "Current test summary"
+
+msgid "Güncel testler başarılı ve kapatılmamış hata yok."
+msgstr "Current tests have passed and there are no unresolved defects."
+
+msgid "Güncel testler başarılı; kapatılmamış hata yok."
+msgstr "Current tests have passed; there are no unresolved defects."
+
+msgid "Güncellenme tarihi"
+msgstr "Updated at"
+
+msgid "H-{v0}: Düzeltme #{v1} yeniden teste gönderildi. Açıklama: {v2}"
+msgstr "H-{v0}: Fix #{v1} submitted for retest. Description: {v2}"
+
+msgid "H-{v0}: Düzeltme bildir"
+msgstr "H-{v0}: Submit fix"
+
+msgid "H-{v0}: Geliştirici ata"
+msgstr "H-{v0}: Assign developer"
+
+msgid "H-{v0}: Geliştirici ataması güncellendi."
+msgstr "H-{v0}: Developer assignment updated."
+
+msgid "H-{v0}: Hata oluşturuldu: {v1}."
+msgstr "H-{v0}: Defect created: {v1}."
+
+msgid "H-{v0}: Yeniden test {v1}, hata {v2}."
+msgstr "H-{v0}: Retest {v1}, defect {v2}."
+
+msgid "H-{v0}: İçerik değişikliği nedeniyle yeniden açıldı."
+msgstr "H-{v0}: Reopened because the content changed."
+
+msgid "HATA TAKİBİ"
+msgstr "DEFECT TRACKING"
+
+msgid "Harf, sayı ve @ . + - _ karakterleri kullanılabilir."
+msgstr "Use letters, numbers, and @ . + - _ characters."
+
+msgid "Hata"
+msgstr "Defect"
+
+msgid "Hata açıklaması"
+msgstr "Defect description"
+
+msgid "Hata açıklaması ve tekrar adımları"
+msgstr "Defect description and reproduction steps"
+
+msgid "Hata başlığı"
+msgstr "Defect title"
+
+msgid "Hata bu senaryo için yeniden test beklemiyor."
+msgstr "This defect is not awaiting a retest for this case."
+
+msgid "Hata kaydı bulunamadı."
+msgstr "No defects found."
+
+msgid "Hata kaydı oluştur"
+msgstr "Create defect"
+
+msgid "Hata kaydı oluşturuldu."
+msgstr "The defect was created."
+
+msgid "Hata kaydı yok"
+msgstr "No defects"
+
+msgid "Hata kayıtları"
+msgstr "Defects"
+
+msgid "Hata kayıtları başarısız test sonuçlarından oluşturulur."
+msgstr "Defects are created from failed test executions."
+
+msgid "Hata, başarısız TÇ-{v0} sonucuna bağlanacak."
+msgstr "The defect will be linked to failed execution TÇ-{v0}."
+
+msgid "Hedef uygulamada manuel uyguladığınız testte ne gözlemlediğinizi yazın."
+msgstr "Describe what you observed while manually testing the target application."
+
+msgid "Henüz düzeltme bildirilmedi."
+msgstr "No fix has been submitted yet."
+
+msgid "Henüz gereksinim eklenmedi."
+msgstr "No requirements have been added yet."
+
+msgid "Henüz gereksinim tanımlanmadı."
+msgstr "No requirements have been defined yet."
+
+msgid "Henüz işlem yok."
+msgstr "No activity yet."
+
+msgid "Henüz sonuç kaydedilmedi."
+msgstr "No test result has been recorded yet."
+
+msgid "Henüz tanımlanmadı."
+msgstr "Not defined yet."
+
+msgid "Henüz test senaryosu yok."
+msgstr "No test cases yet."
+
+msgid "Henüz yorum yok."
+msgstr "No comments yet."
+
+msgid "Henüz çalıştırılmadı"
+msgstr "Not executed yet"
+
+msgid "Her adımı ayrı satıra yazın."
+msgstr "Write each step on a separate line."
+
+msgid "Her senaryonun en son sonucu"
+msgstr "The latest result for each test case"
+
+msgid "Hesabınıza giriş yapın"
+msgstr "Sign in to your account"
+
+msgid "Hesabınızın rolü bu işlemi yapmaya uygun değil."
+msgstr "Your account role does not allow this action."
+
+msgid "Hesap aktif"
+msgstr "Account active"
+
+msgid "Kabul kriteri"
+msgstr "Acceptance criterion"
+
+msgid "Kabul kriterleri"
+msgstr "Acceptance criteria"
+
+msgid "Kaldı"
+msgstr "Failed"
+
+msgid "Kapalı"
+msgstr "Closed"
+
+msgid "Kapatan test:"
+msgstr "Closing test:"
+
+msgid "Kapatılmamış hata"
+msgstr "Unresolved defects"
+
+msgid "Kapsam"
+msgstr "Scope"
+
+msgid "Kapsam dışı"
+msgstr "Out of scope"
+
+msgid "Kapsam içi"
+msgstr "In scope"
+
+msgid "Kaydet"
+msgstr "Save"
+
+msgid "Kaynak test sonucu"
+msgstr "Source test execution"
+
+msgid "Kayıt bulunamadı"
+msgstr "Record not found"
+
+msgid "Kayıt mevcut olmayabilir veya hesabınızın erişimine açık değildir."
+msgstr "The record may not exist or may not be accessible to your account."
+
+msgid "Kritik"
+msgstr "Critical"
+
+msgid "Kullanıcı"
+msgstr "User"
+
+msgid "Kullanıcı adı"
+msgstr "Username"
+
+msgid "Kullanıcı kaydedildi."
+msgstr "The user was saved."
+
+msgid "Kullanıcılar"
+msgstr "Users"
+
+msgid "Kullanıcılar ve roller"
+msgstr "Users and roles"
+
+msgid "Kullanıcıyı düzenle"
+msgstr "Edit user"
+
+msgid "Matrisi CSV indir"
+msgstr "Download matrix CSV"
+
+msgid "No"
+msgstr "No."
+
+msgid "No / Başlık"
+msgstr "No. / Title"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Oluşturan"
+msgstr "Created by"
+
+msgid "Oluşturulma"
+msgstr "Created at"
+
+msgid "Oluşturulma tarihi"
+msgstr "Creation date"
+
+msgid "Orta"
+msgstr "Medium"
+
+msgid "Ortam"
+msgstr "Environment"
+
+msgid "PDF almak için tarayıcıda Ctrl+P tuşlarına basıp “PDF olarak kaydet” seçeneğini kullanabilirsiniz."
+msgstr "To save a PDF, press Ctrl+P in your browser and choose “Save as PDF”."
+
+msgid "Pasif"
+msgstr "Inactive"
+
+msgid "Rapor zamanı:"
+msgstr "Report time:"
+
+msgid "Riskler ve önlemler"
+msgstr "Risks and mitigations"
+
+msgid "Rol"
+msgstr "Role"
+
+msgid "Rol atanmamış"
+msgstr "No role assigned"
+
+msgid "Rol yok"
+msgstr "No role"
+
+msgid "Sayfa"
+msgstr "Page"
+
+msgid "Senaryo"
+msgstr "Test case"
+
+msgid "Senaryo başlığı"
+msgstr "Test case title"
+
+msgid "Senaryo eksik"
+msgstr "Missing test case"
+
+msgid "Senaryo kapsamı"
+msgstr "Test case coverage"
+
+msgid "Senaryo kapsamı, gereksinimlere en az bir test senaryosu bağlanma oranıdır. Testlerin başarılı olma oranını veya bütün sınır durumlarının kapsandığını göstermez."
+msgstr "Test case coverage is the proportion of requirements linked to at least one test case. It does not measure test success or complete boundary case coverage."
+
+msgid "Senaryo no"
+msgstr "Test case number"
+
+msgid "Senaryo v"
+msgstr "Test case v"
+
+msgid "Senaryo veya gereksinim değişmiş. Sayfayı yenileyip testi tekrar uygulayın."
+msgstr "The test case or requirement has changed. Refresh the page and apply the test again."
+
+msgid "Senaryosu olan / tüm gereksinimler"
+msgstr "Requirements with cases / all requirements"
+
+msgid "Senaryoyu düzenle"
+msgstr "Edit test case"
+
+msgid "Size tanımlanan kullanıcı adı ve şifreyi kullanın."
+msgstr "Use your assigned username and password."
+
+msgid "Son durum"
+msgstr "Latest status"
+
+msgid "Son iş talepleri"
+msgstr "Recent work requests"
+
+msgid "Son test kaydı"
+msgstr "Latest test execution"
+
+msgid "Son çalıştırma"
+msgstr "Latest execution"
+
+msgid "Sonraki"
+msgstr "Next"
+
+msgid "Sonraki düzenlemeler bu içeriği değiştirmez."
+msgstr "Later edits do not change this content."
+
+msgid "Sonuç"
+msgstr "Result"
+
+msgid "Sonuç G sürümü"
+msgstr "Execution G version"
+
+msgid "Sonuç TS sürümü"
+msgstr "Execution TS version"
+
+msgid "Sonuç kaydetmek için iş talebi Testte durumuna geçirilmelidir."
+msgstr "Move the work request to Testing before recording results."
+
+msgid "Soyad"
+msgstr "Last name"
+
+msgid "Süper kullanıcı hesabını yalnızca süper kullanıcı düzenleyebilir."
+msgstr "Only a superuser can edit a superuser account."
+
+msgid "Süreç Yönetim Sistemi · V2"
+msgstr "Process Management System · V2"
+
+msgid "Süreç kontrolü"
+msgstr "Workflow control"
+
+msgid "Süreçlerinizi takip edin"
+msgstr "Track your workflow"
+
+msgid "Sürümler"
+msgstr "Versions"
+
+msgid "T"
+msgstr "T"
+
+msgid "TALEPTEN DOĞRULAMAYA"
+msgstr "FROM REQUEST TO VERIFICATION"
+
+msgid "TS sürümü"
+msgstr "TS version"
+
+msgid "TS-{v0}: Test senaryosu {v1} (v{v2})."
+msgstr "TS-{v0}: Test case {v1} (v{v2})."
+
+msgid "TS-{v0}: {v1} (TÇ-{v2}, senaryo v{v3}, gereksinim v{v4})."
+msgstr "TS-{v0}: {v1} (TÇ-{v2}, case v{v3}, requirement v{v4})."
+
+msgid "TS-{v0}: {v1}. Testi hedef uygulamada manuel uygulayın. Sonuç geçmişi değiştirilemez."
+msgstr "TS-{v0}: {v1}. Apply the test manually in the target application. Result history cannot be edited."
+
+msgid "Talebe ilişkin sorunuzu, açıklamanızı veya ekip notunuzu yazın."
+msgstr "Write a question, clarification or team note about this request."
+
+msgid "Talebi düzenle"
+msgstr "Edit request"
+
+msgid "Talep"
+msgstr "Request"
+
+msgid "Talep & Test"
+msgstr "Requests & Tests"
+
+msgid "Talep / analiz bilgileri güncellendi."
+msgstr "Request / analysis details updated."
+
+msgid "Talep ara…"
+msgstr "Search requests…"
+
+msgid "Talep bu aşamada sizin tarafınızdan değiştirilemez."
+msgstr "You cannot edit the request at this stage."
+
+msgid "Talep değişmiş. Sayfayı yenileyip tekrar deneyin."
+msgstr "The request has changed. Refresh the page and try again."
+
+msgid "Talep durumu güncellendi."
+msgstr "The request status was updated."
+
+msgid "Talep güncellendi."
+msgstr "The request was updated."
+
+msgid "Talep sahibi"
+msgstr "Requester"
+
+msgid "Talep ve Test Yönetimi"
+msgstr "Request and Test Management"
+
+msgid "Talep ve Test Yönetimi · Sistem yönetimi"
+msgstr "Request and Test Management · Administration"
+
+msgid "Talep ve analiz"
+msgstr "Request and analysis"
+
+msgid "Talep ve analiz bilgileri"
+msgstr "Request and analysis details"
+
+msgid "Talepler ve ilerleme"
+msgstr "Requests and progress"
+
+msgid "Tamamlama değerlendirmesi"
+msgstr "Completion assessment"
+
+msgid "Tamamlama kontrolü"
+msgstr "Completion checks"
+
+msgid "Tamamlandı"
+msgstr "Completed"
+
+msgid "Tanımlanmadı"
+msgstr "Not defined"
+
+msgid "Tarih"
+msgstr "Date"
+
+msgid "Temizle"
+msgstr "Clear"
+
+msgid "Test adımları"
+msgstr "Test steps"
+
+msgid "Test anındaki içerik"
+msgstr "Content at execution time"
+
+msgid "Test anındaki talep ve analiz"
+msgstr "Request and analysis at execution time"
+
+msgid "Test durumu"
+msgstr "Test status"
+
+msgid "Test eden"
+msgstr "Tested by"
+
+msgid "Test gerekli"
+msgstr "Testing required"
+
+msgid "Test geçmişi silinemez."
+msgstr "Test history cannot be deleted."
+
+msgid "Test ortamı"
+msgstr "Test environment"
+
+msgid "Test senaryosu"
+msgstr "Test case"
+
+msgid "Test senaryosu değişmiş. Sayfayı yenileyin."
+msgstr "The test case has changed. Refresh the page."
+
+msgid "Test senaryosu kaydedildi."
+msgstr "The test case was saved."
+
+msgid "Test sonucu"
+msgstr "Test result"
+
+msgid "Test sonucu kaydedildi."
+msgstr "The test result was saved."
+
+msgid "Test sonucu kaydet"
+msgstr "Record test result"
+
+msgid "Test sonucu kaydetmek için talep Testte durumunda olmalı."
+msgstr "The request must be in Testing to record a result."
+
+msgid "Test çalıştırma geçmişi"
+msgstr "Test execution history"
+
+msgid "Teste geçmeden önce her gereksinime test senaryosu ekleyin."
+msgstr "Add a test case for every requirement before moving to testing."
+
+msgid "Testte"
+msgstr "Testing"
+
+msgid "Tüm durumlar"
+msgstr "All statuses"
+
+msgid "Tüm öncelikler"
+msgstr "All priorities"
+
+msgid "Tümünü görüntüle →"
+msgstr "View all →"
+
+msgid "Uygula"
+msgstr "Apply"
+
+msgid "Varsayımlar"
+msgstr "Assumptions"
+
+msgid "Vazgeç"
+msgstr "Cancel"
+
+msgid "Y-{v0}: Talebe yorum eklendi."
+msgstr "Y-{v0}: A comment was added to the request."
+
+msgid "Yalnızca atanan geliştirici veya yönetici düzeltme gönderebilir."
+msgstr "Only the assigned developer or an administrator can submit a fix."
+
+msgid "Yalnızca açık hataya düzeltme gönderilebilir."
+msgstr "A fix can only be submitted for an open defect."
+
+msgid "Yalnızca başarısız sonuçtan hata oluşturulabilir."
+msgstr "Defects can only be created from failed results."
+
+msgid "Yalnızca başarısız test sonucuna hata bağlanabilir."
+msgstr "A defect can only be linked to a failed execution."
+
+msgid "Yalnızca erişim yetkiniz olan kayıtlar gösterilir."
+msgstr "Only records accessible to your account are shown."
+
+msgid "Yeni"
+msgstr "New"
+
+msgid "Yeni gereksinim"
+msgstr "New requirement"
+
+msgid "Yeni hata kaydı"
+msgstr "New defect"
+
+msgid "Yeni iş talebi"
+msgstr "New work request"
+
+msgid "Yeni kullanıcı"
+msgstr "New user"
+
+msgid "Yeni kullanıcı için zorunludur. Düzenlemede boş bırakılırsa parola korunur."
+msgstr "Required for a new user. Leave blank when editing to keep the current password."
+
+msgid "Yeni parola"
+msgstr "New password"
+
+msgid "Yeni test senaryosu"
+msgstr "New test case"
+
+msgid "Yeni → Analizde → Geliştirmede → Testte → Tamamlandı"
+msgstr "New → In analysis → In development → Testing → Completed"
+
+msgid "Yeniden test"
+msgstr "Retest"
+
+msgid "Yeniden test bekliyor"
+msgstr "Awaiting retest"
+
+msgid "Yeniden test et"
+msgstr "Retest defect"
+
+msgid "Yeniden test gerekli"
+msgstr "Retest required"
+
+msgid "Yeniden test için talep Testte durumuna geçirilmelidir."
+msgstr "Move the request to Testing before retesting."
+
+msgid "Yok"
+msgstr "None"
+
+msgid "Yorum"
+msgstr "Comment"
+
+msgid "Yorum ekle"
+msgstr "Add comment"
+
+msgid "Yorum eklendi."
+msgstr "The comment was added."
+
+msgid "Yorum en fazla 3000 karakter olmalıdır."
+msgstr "A comment must be at most 3000 characters long."
+
+msgid "Yorum geçmişi değiştirilemez; yeni yorum ekleyin."
+msgstr "Comment history cannot be edited; add a new comment."
+
+msgid "Yorum geçmişi silinemez."
+msgstr "Comment history cannot be deleted."
+
+msgid "Yorumlar ekip iletişimi içindir. İş kuralı değişiklikleri analiz veya gereksinim alanlarından yapılmalıdır."
+msgstr "Comments are for team communication. Change business rules through the analysis or requirement fields."
+
+msgid "Yorumlar soru ve açıklamalar içindir. Gereksinim değişikliklerini analiz veya gereksinim alanlarından kaydedin."
+msgstr "Comments are for questions and clarifications. Record requirement changes in the analysis or requirement fields."
+
+msgid "Yorumunuz"
+msgstr "Your comment"
+
+msgid "YÖNETİM"
+msgstr "ADMINISTRATION"
+
+msgid "Yönetici"
+msgstr "Administrator"
+
+msgid "Yüksek"
+msgstr "High"
+
+msgid "Zorunlu"
+msgstr "Required"
+
+msgid "eklendi"
+msgstr "added"
+
+msgid "gereksinimin bütün güncel senaryoları başarılı"
+msgstr "requirements have all their current cases passing"
+
+msgid "güncellendi"
+msgstr "updated"
+
+msgid "kayıt · Sayfa"
+msgstr "records · Page"
+
+msgid "senaryo"
+msgstr "cases"
+
+msgid "tamamlandı"
+msgstr "completed"
+
+msgid "tanesinde senaryo var"
+msgstr "have test cases"
+
+msgid "tek bir yerde."
+msgstr "in one place."
+
+msgid "yorum"
+msgstr "comments"
+
+msgid "· DEĞİŞTİRİLEMEZ TEST KAYDI"
+msgstr "· IMMUTABLE TEST RECORD"
+
+msgid "· Düzeltme #"
+msgstr "· Fix #"
+
+msgid "· G v"
+msgstr "· G v"
+
+msgid "· Gereksinim v"
+msgstr "· Requirement v"
+
+msgid "· Senaryo geçmişi"
+msgstr "· Test case history"
+
+msgid "· Talep durumu:"
+msgstr "· Request status:"
+
+msgid "· Talep ve Test"
+msgstr "· Requests & Tests"
+
+msgid "· v"
+msgstr "· v"
+
+msgid "· İzlenebilirlik raporu"
+msgstr "· Traceability report"
+
+msgid "Çalıştırma"
+msgstr "Execution"
+
+msgid "Çalıştırılmadı"
+msgstr "Not executed"
+
+msgid "Çıkış"
+msgstr "Sign out"
+
+msgid "Ön koşullar"
+msgstr "Preconditions"
+
+msgid "Önceki"
+msgstr "Previous"
+
+msgid "Öncelik"
+msgstr "Priority"
+
+msgid "Önem"
+msgstr "Severity"
+
+msgid "Önem derecesi"
+msgstr "Severity level"
+
+msgid "Örnek: E-posta boşsa kayıt oluşturulamaz; hata alanın altında gösterilir."
+msgstr "Example: A record cannot be created without an email address; show the error below the field."
+
+msgid "öncelik"
+msgstr "priority"
+
+msgid "İlişkili hata kayıtları"
+msgstr "Related defects"
+
+msgid "İlişkili hatalar"
+msgstr "Linked defects"
+
+msgid "İlk kurulumdaki örnek hesaplar DEMO_HESAPLARI.txt dosyasına yazılır."
+msgstr "Example account credentials are written to DEMO_HESAPLARI.txt during the first installation."
+
+msgid "İzlenebilirlik raporu"
+msgstr "Traceability report"
+
+msgid "İçerik değişikliği nedeniyle talep yeniden Testte durumuna alındı."
+msgstr "The request was returned to Testing because its content changed."
+
+msgid "İçeriğe geç"
+msgstr "Skip to content"
+
+msgid "İŞ TALEPLERİ"
+msgstr "WORK REQUESTS"
+
+msgid "İŞLEM"
+msgstr "ACTION"
+
+msgid "İş Talebi ve Test Süreçleri Yönetim Sistemi · Bitirme projesi · V2"
+msgstr "Work Request and Test Process Management System · Graduation Project · V2"
+
+msgid "İş kuralları"
+msgstr "Business rules"
+
+msgid "İş talebi"
+msgstr "Work request"
+
+msgid "İş talebi oluşturuldu."
+msgstr "The work request was created."
+
+msgid "İş talepleri"
+msgstr "Work requests"
+
+msgid "İş taleplerini, gereksinimleri, manuel test sonuçlarını ve hata kayıtlarını birbirine bağlayın."
+msgstr "Connect work requests, requirements, manual test results and defect records."
+
+msgid "İş ve test yönetimi"
+msgstr "Work and test management"
+
+msgid "İşin her adımı,"
+msgstr "Every step of work,"
+
+msgid "İşlem"
+msgstr "Action"
+
+msgid "İşlem geçmişi"
+msgstr "Activity history"
+
+msgid "İşlem geçmişi değiştirilemez."
+msgstr "Activity history cannot be edited."
+
+msgid "İşlem geçmişi silinemez."
+msgstr "Activity history cannot be deleted."
+
+msgid "Şifre"
+msgstr "Password"
+
+msgid "Şifre değiştir"
+msgstr "Change password"
+
+msgid "← TS-"
+msgstr "← TS-"
+
+msgid "← Talep ayrıntısı"
+msgstr "← Request details"
+
+msgid "← İT-"
+msgstr "← İT-"
+
+msgid "← İş talepleri"
+msgstr "← Work requests"
+
+msgid "Açık veya yeniden test bekleyen hatalar var."
+msgstr "There are open defects or defects awaiting retest."
+
+msgid "Bu kullanıcı adı kullanılıyor."
+msgstr "This username is already in use."
+
+msgid "En az bir gereksinim tanımlanmalı."
+msgstr "Define at least one requirement."
+
+msgid "G-{v0}: En az bir test senaryosu gerekli."
+msgstr "G-{v0}: At least one test case is required."
+
+msgid "Kendi yönetici yetkinizi veya aktifliğinizi kaldıramazsınız."
+msgstr "You cannot remove your own administrator role or deactivate your account."
+
+msgid "TS-{v0}"
+msgstr "TS-{v0}"
+
+msgid "TS-{v0}: {v1}."
+msgstr "TS-{v0}: {v1}."
+
+msgid "TÇ-{v0}"
+msgstr "TÇ-{v0}"
+
+msgid "Yeni kullanıcı için parola girin."
+msgstr "Enter a password for the new user."
+
+msgid "Yerel demo"
+msgstr "Local demo"
+

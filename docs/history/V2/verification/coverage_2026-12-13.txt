@@ -1,0 +1,18 @@
+Name                                        Stmts   Miss Branch BrPart   Cover   Missing
+----------------------------------------------------------------------------------------
+config/settings.py                             46      4      6      3  86.54%   9->18, 11, 78-80
+config/urls.py                                  4      0      0      0 100.00%
+config/wsgi.py                                  4      4      0      0   0.00%   1-4
+veri_aktar.py                                  68     24     28      7  65.62%   16, 29, 31, 39, 42->41, 48-49, 52, 60-75, 79
+workflow/admin.py                              18      0      2      0 100.00%
+workflow/apps.py                                6      0      0      0 100.00%
+workflow/forms.py                              88      4     14      3  93.14%   96, 99, 103-104, 106->108
+workflow/management/commands/backup_db.py      17     17      2      0   0.00%   1-20
+workflow/management/commands/seed_demo.py      68      3     16      1  95.24%   27, 95-96
+workflow/models.py                            140      6      6      0  95.89%   42, 62, 76, 91, 123, 154
+workflow/permissions.py                        30      1     12      1  95.24%   28
+workflow/services.py                          277     13    112      3  95.89%   141, 261-262, 268-276, 285
+workflow/urls.py                                4      0      0      0 100.00%
+workflow/views.py                             295     39     66     13  84.49%   44-47, 50, 78-79, 89, 110, 122-123, 158-160, 174-175, 190-191, 210, 215-216, 235, 238-244, 252, 264, 269-270, 282-287, 302, 312->314, 317
+----------------------------------------------------------------------------------------
+TOTAL                                        1065    115    264     31  88.41%
