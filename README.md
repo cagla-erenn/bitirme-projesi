@@ -1,5 +1,7 @@
 # İş Talebi ve Test Süreçleri Yönetim Sistemi · V3
 
+[![CI](https://github.com/cagla-erenn/bitirme-projesi/actions/workflows/ci.yml/badge.svg)](https://github.com/cagla-erenn/bitirme-projesi/actions/workflows/ci.yml)
+
 18 Aralık 2026. Bitirme projesinin API ve kişi bazlı iş akışı sürümü. CENG413/Flask dönem projesinden ayrıdır.
 
 ## Windows'ta açma

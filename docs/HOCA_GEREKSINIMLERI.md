@@ -10,7 +10,7 @@ Kaynak: 14 Aralik 2026 notu ve kullanicinin aciklamalari. Sure: yaklasik iki haf
 | Zorunlu workflow | Analiz, kisi atama, gelistirici baslatma, test ve tamamlama kapilari | Servis/API/tarayici testleri |
 | Pass/fail testler | Manuel sonuc, degistirilemez kayit, bagli hata-duzeltme-yeniden test | Gercek tarayici demosu |
 | SSL/HTTPS | Caddy TLS, guvenli cookie/proxy | Yerel CA ile sertifika/hostname dogrulandi; public DNS/sunucu gerekli |
-| CI/CD | PostgreSQL/test/build/tarayici CI, CI basarili commit icin kontrollu SSH CD | YAML hazir; GitHub run ve sunucu ayarlari kullanicida |
+| CI/CD | PostgreSQL/test/build/tarayici CI, CI basarili commit icin kontrollu SSH CD | CI GitHub'da basarili (run 50384199446); CD icin sunucu/secret gerekli |
 | Kisi bazli sahiplik | Analist, gelistirici, test sorumlusu; yonetici gerekceli devir | Ayni roldeki baska kullanici yazamaz |
 | Dinamik ana ekran | Gercek sayaclar, is kuyrugu, dagilim, gecmis; 5 saniye yenileme. V3.1: is akisi hatti, 14 gunluk trend, durum halkasi, test sagligi gostergesi, ekip is yuku, bekleme suresi | Tarayici ekrani (05/06 PNG), api/tests_analytics.py |
 

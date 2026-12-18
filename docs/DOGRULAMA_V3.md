@@ -60,3 +60,14 @@ Yerel Windows kurulum betikleri hazırlanmıştır; bu oturum Linux'tadır. Kull
 | Uçtan uca tarayıcı akışı | `scripts/browser_check.py`, Chrome 158 | **Geçti**; `browser/01-04` PNG ve `result.json` bu çalıştırmayla yenilendi |
 
 `browser/05-dashboard-v3-1.png` ve `06-dashboard-v3-1-mobile.png` geçici demo veritabanında alındı; trend grafiğinin görünmesi için demo kayıtlarının tarihleri yalnızca bu geçici veritabanında geriye kaydırıldı. Teslim paketindeki `seed_demo` değişmedi. V3.1 değişikliği PostgreSQL ile ayrıca çalıştırılmadı; GitHub Actions CI bunu PostgreSQL 16 servisiyle çalıştırır. CD tanımındaki `rg` komutu GitHub sunucularında bulunmadığı için `grep -qx true` ile değiştirildi.
+
+## GitHub Actions CI — 18 Aralık 2026
+
+İlk CI çalışması **başarılı**: https://github.com/cagla-erenn/bitirme-projesi/actions/runs/50384199446
+
+- PostgreSQL 16 servisiyle **107/107 backend testi geçti** (atlanan yok; satır kilidi testleri dahil).
+- Frontend testleri ve Vite build geçti.
+- Uçtan uca tarayıcı testi (Playwright/Chromium) geçti; ekran görüntüleri `browser-verification` artifact'inde.
+- `docker compose config` doğrulaması geçti.
+
+CD (sunucuya otomatik dağıtım) tanımı hazırdır; sunucu ve SSH secret'ları tanımlanmadığı için çalıştırılmadı. Public alan adında HTTPS yayını yapılmadı.
