@@ -1,0 +1,104 @@
+name: Server setup - first install on a fresh Ubuntu server
+# Tek seferlik ilk kurulum: Docker, kaynak kod, özel .env, ilk dağıtım ve yönetici hesabı.
+# Sonraki güncellemeler "CD - deploy verified revision" iş akışıyla yapılır.
+on:
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: 'Alan adı (boş bırakılırsa IP adresinden <ip>.sslip.io üretilir)'
+        required: false
+        default: ''
+      admin_username:
+        description: 'Oluşturulacak yönetici kullanıcı adı'
+        required: true
+        default: 'yonetici'
+permissions:
+  contents: read
+concurrency:
+  group: capstone-production
+  cancel-in-progress: false
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Prepare SSH identity
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+      - name: Resolve domain
+        id: cfg
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DOMAIN_INPUT: ${{ inputs.domain }}
+        run: |
+          if [ -n "$DOMAIN_INPUT" ]; then domain="$DOMAIN_INPUT"
+          elif [[ "$DEPLOY_HOST" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then domain="${DEPLOY_HOST//./-}.sslip.io"
+          else domain="$DEPLOY_HOST"; fi
+          [[ "$domain" =~ ^[a-zA-Z0-9.-]+$ ]]
+          echo "domain=$domain" >> "$GITHUB_OUTPUT"
+          echo "Site adresi: https://$domain" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install Docker, fetch code, create private .env, first deploy
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DOMAIN: ${{ steps.cfg.outputs.domain }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+        run: |
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9.-]+$ ]]
+          [[ "$DEPLOY_USER" =~ ^[a-zA-Z0-9_-]+$ ]]
+          [[ "$DEPLOY_PATH" =~ ^/[a-zA-Z0-9_./-]+$ ]]
+          ssh -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" \
+            "DEPLOY_PATH='$DEPLOY_PATH' DOMAIN='$DOMAIN' REPO_URL='$REPO_URL' GITHUB_SHA='$GITHUB_SHA' bash -s" <<'REMOTE'
+          set -euo pipefail
+          # 1) Küçük sunucularda image derlemesi için takas alanı
+          if ! sudo swapon --show | grep -q .; then
+            sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+            echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
+          fi
+          # 2) Docker Engine + Compose v2 (resmi kurulum betiği)
+          if ! command -v docker >/dev/null; then
+            curl -fsSL https://get.docker.com | sudo sh
+          fi
+          sudo usermod -aG docker "$USER"
+          command -v git >/dev/null || (sudo apt-get update -y && sudo apt-get install -y git)
+          # 3) Kaynak kod
+          sudo install -d -o "$USER" -g "$USER" "$DEPLOY_PATH"
+          if [ ! -d "$DEPLOY_PATH/.git" ]; then git clone "$REPO_URL" "$DEPLOY_PATH"; fi
+          cd "$DEPLOY_PATH"
+          git fetch origin && git checkout --detach "$GITHUB_SHA"
+          # 4) Özel .env yalnızca sunucuda üretilir; varsa korunur
+          if [ ! -s .env ]; then python3 scripts/create_env.py --domain "$DOMAIN"; fi
+          grep -q "^DOMAIN=$DOMAIN$" .env || echo "UYARI: mevcut .env farklı bir DOMAIN içeriyor; değiştirilmedi."
+          # 5) İlk dağıtım (yeni grup üyeliği için sg docker)
+          sg docker -c "bash deploy/deploy.sh"
+          REMOTE
+      - name: Create or update administrator account
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          ADMIN_USERNAME: ${{ inputs.admin_username }}
+        run: |
+          [[ "$ADMIN_USERNAME" =~ ^[a-zA-Z0-9_.-]+$ ]]
+          test -n "$ADMIN_PASSWORD"
+          # Parola komut satırına/loglara yazılmaz; yalnızca stdin ile gider.
+          printf '%s\n' "$ADMIN_PASSWORD" | ssh -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" \
+            "cd '$DEPLOY_PATH' && sg docker -c 'docker compose exec -T backend1 python manage.py ensure_admin $ADMIN_USERNAME'"
+      - name: Verify public HTTPS
+        env:
+          DOMAIN: ${{ steps.cfg.outputs.domain }}
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 10 "https://$DOMAIN/health/ready/"; then echo; break; fi
+            echo "Sertifika/servis bekleniyor ($i)..."; sleep 10
+          done
+          curl -fsS --max-time 10 "https://$DOMAIN/health/ready/"
+          echo | openssl s_client -connect "$DOMAIN:443" -servername "$DOMAIN" 2>/dev/null | openssl x509 -noout -issuer -subject -dates | tee -a "$GITHUB_STEP_SUMMARY"

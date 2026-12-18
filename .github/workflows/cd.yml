@@ -36,3 +36,14 @@ jobs:
           [[ "$DEPLOY_USER" =~ ^[a-zA-Z0-9_-]+$ ]]
           [[ "$DEPLOY_PATH" =~ ^/[a-zA-Z0-9_./-]+$ ]]
           ssh -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" "cd '$DEPLOY_PATH' && git fetch origin && git checkout --detach '$GITHUB_SHA' && bash deploy/deploy.sh"
+      - name: Verify public HTTPS after deploy
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DOMAIN_VAR: ${{ vars.SITE_DOMAIN }}
+        run: |
+          domain="$DOMAIN_VAR"
+          if [ -z "$domain" ] && [[ "$DEPLOY_HOST" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then domain="${DEPLOY_HOST//./-}.sslip.io"; fi
+          [ -n "$domain" ] || domain="$DEPLOY_HOST"
+          for i in $(seq 1 18); do curl -fsS --max-time 10 "https://$domain/health/ready/" && break; sleep 10; done
+          curl -fsS --max-time 10 "https://$domain/health/ready/"
+          echo "Yayında: https://$domain ($GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
