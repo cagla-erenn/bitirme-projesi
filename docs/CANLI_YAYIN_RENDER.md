@@ -29,8 +29,8 @@ CI başarısızsa dağıtım yapılmaz. Render tarafında `autoDeploy: false` ol
 1. render.com → GitHub ile giriş → **New → Blueprint** → bu depo. Panelde istenen gizli değerler:
    `DEMO_PASSWORD` (demo hesapların ortak parolası), `ADMIN_USERNAME`, `ADMIN_PASSWORD`.
 2. Servis sayfası → **Settings → Deploy Hook** URL'sini kopyala.
-3. GitHub → Settings → Environments → `production-render`:
-   secret `RENDER_DEPLOY_HOOK_URL`, variable `SITE_URL` (ör. `https://bitirme-projesi.onrender.com`).
+3. GitHub → Settings → Secrets and variables → Actions: **Secrets** sekmesine `RENDER_DEPLOY_HOOK_URL`,
+   **Variables** sekmesine `SITE_URL` (ör. `https://bitirme-projesi.onrender.com`). `SITE_URL` yokken CD işi atlanır.
 4. Actions → **CD - Render** → Run workflow (sonrakiler CI geçince otomatik).
 
 Parolalar loglara veya dosyaya yazılmaz; yönetici parolası `ensure_admin` komutuna stdin ile verilir.

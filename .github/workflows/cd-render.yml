@@ -15,7 +15,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # SITE_URL depo değişkeni tanımlanana kadar (Render kurulmadan) iş atlanır, kırmızı yanmaz.
+    if: vars.SITE_URL != '' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     environment:
       name: production-render
