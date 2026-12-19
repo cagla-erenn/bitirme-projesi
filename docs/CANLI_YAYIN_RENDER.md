@@ -37,6 +37,15 @@ CI başarısızsa dağıtım yapılmaz. Render tarafında `autoDeploy: false` ol
 
 Parolalar loglara veya dosyaya yazılmaz; yönetici parolası `ensure_admin` komutuna stdin ile verilir.
 
+## Sunum demo verisi
+
+`SEED_DEMO=1` iken açılışta `seed_showcase` çalışır: her aşamada toplam 19 kurgusal `[DEMO]` talep
+(4 yeni, 3 analizde, 3 geliştirmede, 4 testte, 5 tamamlandı), açık / yeniden test bekleyen / kapanmış
+hatalar ve 5 kişilik ekip. Talepler durum alanına doğrudan yazılmaz; servis katmanındaki iş akışı
+kurallarıyla ilerletilir. Ana ekran trendi anlamlı olsun diye **yalnızca bu kurgusal kayıtların zaman
+damgaları son 14 güne yayılır**. Komut tekrar çalıştığında mevcut kayıtlara dokunmaz.
+Ek demo hesapları: `analist2`, `gelistirici2`, `gelistirici3`, `talep_sahibi2` (parola: `DEMO_PASSWORD`).
+
 ## Ücretsiz plan sınırları (dürüstçe)
 
 - Servis 15 dk trafik olmayınca uyur; ilk istek yaklaşık 1 dakika sürer. **Sunumdan birkaç dakika önce siteyi aç.**
