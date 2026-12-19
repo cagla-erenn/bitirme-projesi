@@ -1,0 +1,58 @@
+name: CD - Render (CI geçince otomatik canlıya al)
+# CI aynı commit için başarılı olursa Render deploy hook'u tetiklenir, ardından canlı sitenin
+# HTTPS üzerinden YENİ sürümü (commit SHA) sunduğu doğrulanır.
+on:
+  workflow_run:
+    workflows: ['CI - backend, PostgreSQL, frontend, browser']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: render-production
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: production-render
+      url: ${{ vars.SITE_URL }}
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: Manual run requires green CI for this commit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list -R "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$SHA" --json conclusion \
+            --jq 'any(.[]; .conclusion == "success")' | grep -qx true
+      - name: Trigger Render deploy for this commit
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          test -n "$HOOK" && [[ "$SITE_URL" =~ ^https://[a-zA-Z0-9.-]+$ ]]
+          curl -fsS -X POST "$HOOK&ref=$SHA" -o /dev/null
+          echo "Dağıtım tetiklendi: ${SHA:0:12}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Wait until HTTPS site serves the new version
+        run: |
+          want="${SHA:0:12}"
+          for i in $(seq 1 90); do
+            got=$(curl -fsS --max-time 20 "$SITE_URL/health/live/" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("version",""))' 2>/dev/null || true)
+            if [ "$got" = "$want" ]; then echo "Yayında: $want"; break; fi
+            echo "Bekleniyor ($i): canlı=$got hedef=$want"; sleep 20
+          done
+          test "$got" = "$want"
+          curl -fsS --max-time 20 "$SITE_URL/health/ready/"
+      - name: Verify certificate and security headers
+        run: |
+          host="${SITE_URL#https://}"
+          echo | openssl s_client -connect "$host:443" -servername "$host" 2>/dev/null \
+            | openssl x509 -noout -issuer -subject -dates | tee -a "$GITHUB_STEP_SUMMARY"
+          curl -fsS -D - -o /dev/null "$SITE_URL/app/" | grep -iE 'strict-transport-security|content-security-policy' | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "http://$host/app/")" = 301 || test "$(curl -s -o /dev/null -w '%{http_code}' "http://$host/app/")" = 308
+          echo "Canlı site: $SITE_URL/app/" >> "$GITHUB_STEP_SUMMARY"

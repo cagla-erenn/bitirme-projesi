@@ -17,6 +17,10 @@
 
 Yerel tek bilgisayar modu SQLite/HTTP kullanır. PostgreSQL/HTTPS kurulumu aşağıda ve `deploy/README.md` dosyasındadır.
 
+## Canlı yayın
+
+Herkese açık HTTPS yayını ve otomatik CD: [`docs/CANLI_YAYIN_RENDER.md`](docs/CANLI_YAYIN_RENDER.md). Kendi sunucuya kurulum: [`deploy/README.md`](deploy/README.md).
+
 ## V3.1 ana ekran (18 Aralık 2026)
 
 Danışmanın “ana ekran çok basit” notu için ana ekran analitik panele dönüştürüldü. Bütün değerler `/api/v1/dashboard/` yanıtında canlı hesaplanır (`backend/api/analytics.py`); sabit sayı yoktur.

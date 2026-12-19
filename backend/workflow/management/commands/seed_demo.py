@@ -27,7 +27,7 @@ class Command(BaseCommand):
                     if role(user) != name or not user.is_active:
                         raise CommandError(f'{username} hesabı beklenen aktif demo rolünde değil. Mevcut hesap değiştirilmedi.')
                 else:
-                    password = secrets.token_urlsafe(15)
+                    password = os.environ.get('DEMO_PASSWORD') or secrets.token_urlsafe(15)
                     user = get_user_model().objects.create_user(username=username, password=password,
                         first_name=ROLES[name])
                     user.groups.add(group)
@@ -85,7 +85,9 @@ class Command(BaseCommand):
             if not WorkRequest.objects.filter(title=title).exists():
                 basic(title, 'Talep listesinde her kaydın oluşturulma tarihi gösterilsin.', 'low')
 
-        if created_accounts:
+        if created_accounts and os.environ.get('DEMO_PASSWORD'):
+            self.stdout.write(self.style.SUCCESS('Demo hazır. Hesaplar DEMO_PASSWORD ortam değişkenindeki ortak parolayı kullanır; parola dosyaya yazılmadı.'))
+        elif created_accounts:
             path = Path(os.environ.get('DEMO_CREDENTIALS_PATH', Path(settings.BASE_DIR) / 'DEMO_HESAPLARI.txt'))
             header = '\nYeni demo hesapları (parolalar yalnızca bu bilgisayarda oluşturuldu):\n'
             with path.open('a', encoding='utf-8') as handle:

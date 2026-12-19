@@ -17,6 +17,11 @@ if not SECRET_KEY:
         SECRET_KEY = get_random_secret_key()
         secret_file.write_text(SECRET_KEY, encoding='utf-8')
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,[::1]').split(',')
+# Render gibi PaaS ortamları dış alan adını ortam değişkeniyle verir (ör. uygulama.onrender.com).
+PUBLIC_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '')
+if PUBLIC_HOSTNAME:
+    ALLOWED_HOSTS.append(PUBLIC_HOSTNAME)
+FRONTEND_DIST = BASE_DIR.parent / 'frontend' / 'dist'
 INSTALLED_APPS = [
     'django.contrib.admin', 'django.contrib.auth', 'django.contrib.contenttypes',
     'django.contrib.sessions', 'django.contrib.messages', 'django.contrib.staticfiles',
@@ -25,6 +30,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'api.middleware.SecurityHeadersMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
@@ -76,6 +82,8 @@ CSRF_FAILURE_VIEW = 'api.errors.csrf_failure'
 CORS_ALLOWED_ORIGINS = [x.strip() for x in os.environ.get('CORS_ALLOWED_ORIGINS', '').split(',') if x.strip()]
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = [x.strip() for x in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if x.strip()]
+if PUBLIC_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{PUBLIC_HOSTNAME}')
 if os.environ.get('TRUST_PROXY', '0') == '1':
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 INSTANCE_ID = os.environ.get('INSTANCE_ID', os.environ.get('HOSTNAME', 'local'))
@@ -97,6 +105,9 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+# Tek container dağıtımında (Render) /assets/* dosyalarını Caddy yerine WhiteNoise sunar.
+if os.environ.get('SERVE_FRONTEND_ASSETS', '0') == '1':
+    WHITENOISE_ROOT = FRONTEND_DIST
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'workflow:dashboard'

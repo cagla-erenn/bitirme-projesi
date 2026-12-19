@@ -45,3 +45,47 @@ jobs:
         with:
           name: browser-verification
           path: docs/verification/browser
+  container-images:
+    # Üretim imajlarını gerçekten derler; tek container (Render) imajını PostgreSQL ile çalıştırıp
+    # arayüz, API, statik dosyalar, güvenlik başlıkları ve demo/yönetici kurulumunu doğrular.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: talep
+          POSTGRES_PASSWORD: ephemeral-ci-only
+          POSTGRES_DB: talep
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U talep" --health-interval 5s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build compose images (backend, frontend/Caddy)
+        run: |
+          docker build -t ci-backend backend
+          docker build -t ci-frontend -f frontend/Dockerfile .
+      - name: Build single-container image (Render)
+        run: docker build -t ci-render -f Dockerfile.render .
+      - name: Run single-container image against PostgreSQL
+        run: |
+          docker run -d --name app --network host \
+            -e DJANGO_DEBUG=0 -e DJANGO_SECRET_KEY=ephemeral-ci-only-key \
+            -e DATABASE_URL=postgresql://talep:ephemeral-ci-only@127.0.0.1:5432/talep \
+            -e DJANGO_ALLOWED_HOSTS=localhost -e TRUST_PROXY=1 -e PORT=10000 -e APP_VERSION="$GITHUB_SHA" \
+            -e SEED_DEMO=1 -e DEMO_PASSWORD=Ci-Demo-Parola-2026 \
+            -e ADMIN_USERNAME=ci_admin -e ADMIN_PASSWORD=Ci-Admin-Parola-2026 ci-render
+          for i in $(seq 1 30); do curl -fsS http://localhost:10000/health/ready/ && break; sleep 2; done
+          docker logs app | tail -20
+      - name: Smoke test (HTTPS arkasında çalışıyormuş gibi X-Forwarded-Proto ile)
+        run: |
+          set -euo pipefail
+          H=(-H 'X-Forwarded-Proto: https' -H 'Host: localhost')
+          curl -fsS "${H[@]}" http://localhost:10000/health/live/ | tee /dev/stderr | grep -q "${GITHUB_SHA:0:12}"
+          curl -fsS "${H[@]}" -D headers.txt -o index.html http://localhost:10000/app/
+          grep -qi 'content-security-policy' headers.txt
+          grep -qi 'strict-transport-security' headers.txt
+          asset=$(grep -o '/assets/[^"]*\.js' index.html | head -1)
+          curl -fsS "${H[@]}" -o /dev/null -w '%{http_code} %{content_type}\n' "http://localhost:10000$asset" | grep -q '^200 .*javascript'
+          curl -fsS "${H[@]}" -o /dev/null "http://localhost:10000/static/admin/css/base.css"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: localhost' http://localhost:10000/app/)" = 301
+          docker exec app python manage.py shell -c "from django.contrib.auth import get_user_model as g; U=g(); assert U.objects.get(username='ci_admin').is_superuser; assert U.objects.get(username='analist').check_password('Ci-Demo-Parola-2026'); print('accounts ok')"

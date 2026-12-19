@@ -1,0 +1,41 @@
+# Render Blueprint: canlı HTTPS demo ortamı (ücretsiz plan).
+# Kurulum: Render Dashboard → New → Blueprint → bu depo. Sync:false değerleri panelden girilir.
+services:
+  - type: web
+    name: bitirme-projesi
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /health/ready/
+    autoDeploy: false            # Dağıtımı GitHub Actions CD (cd-render.yml) CI geçince tetikler
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bitirme-db
+          property: connectionString
+      - key: TRUST_PROXY
+        value: "1"
+      - key: INSTANCE_ID
+        value: render
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: SEED_DEMO
+        value: "1"
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+databases:
+  - name: bitirme-db
+    plan: free
+    region: frankfurt
+    databaseName: talep
+    user: talep

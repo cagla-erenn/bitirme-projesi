@@ -1,0 +1,22 @@
+# Tek container dağıtımı (Render vb. PaaS): derlenmiş React arayüzü + Django REST API.
+# Çok servisli sürüm (Caddy + 2 backend + PostgreSQL) için compose.yaml kullanılır.
+FROM node:24-alpine AS frontend
+WORKDIR /src
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+FROM python:3.13-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 SERVE_FRONTEND_ASSETS=1
+WORKDIR /app/backend
+COPY backend/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/ ./
+COPY --from=frontend /src/dist /app/frontend/dist
+COPY deploy/render-start.sh /app/render-start.sh
+RUN DJANGO_DEBUG=1 DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput \
+ && useradd --create-home --uid 10001 appuser && chown -R appuser:appuser /app
+USER appuser
+EXPOSE 10000
+CMD ["sh", "/app/render-start.sh"]

@@ -1,3 +1,4 @@
+import os
 from django.conf import settings
 from django.db import connection
 from django.http import JsonResponse
@@ -5,7 +6,8 @@ from django.urls import path
 
 
 def live(request):
-    return JsonResponse({'status': 'ok', 'instance': settings.INSTANCE_ID})
+    version = os.environ.get('RENDER_GIT_COMMIT') or os.environ.get('APP_VERSION', '')
+    return JsonResponse({'status': 'ok', 'instance': settings.INSTANCE_ID, 'version': version[:12]})
 
 
 def ready(request):

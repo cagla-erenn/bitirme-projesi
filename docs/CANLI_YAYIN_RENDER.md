@@ -1,0 +1,43 @@
+# Canlı yayın: Render (HTTPS + CI/CD)
+
+Danışmanın 6. (web sayfası – SSL) ve 7. (CI/CD pipeline) maddeleri için uygulama Render üzerinde
+herkese açık HTTPS adresiyle yayınlanır. Aynı kod iki farklı hedefe çıkarılabilir (3. madde):
+
+| Hedef | Dosyalar | Mimari | TLS |
+| --- | --- | --- | --- |
+| Kendi sunucu (VPS) | `compose.yaml`, `deploy/`, `cd.yml`, `server-setup.yml` | Caddy + 2 backend + PostgreSQL | Caddy, Let's Encrypt |
+| Render (PaaS) | `render.yaml`, `Dockerfile.render`, `deploy/render-start.sh`, `cd-render.yml` | Tek container (Django + derlenmiş React) + Render PostgreSQL | Render, Let's Encrypt |
+
+Ortam farkları yalnızca ortam değişkenleriyle verilir; kod değişmez (`DJANGO_DEBUG`, `DATABASE_URL`,
+`DJANGO_SECRET_KEY`, `TRUST_PROXY`, `SERVE_FRONTEND_ASSETS`; Render dış adı `RENDER_EXTERNAL_HOSTNAME`
+ile otomatik `ALLOWED_HOSTS`/`CSRF_TRUSTED_ORIGINS`'e eklenir).
+
+## Pipeline
+
+```
+git push → CI (backend testleri PostgreSQL'de, frontend test+build, uçtan uca tarayıcı,
+             container imajları derlenir ve tek container imajı PostgreSQL ile duman testinden geçer)
+        → CI başarılıysa cd-render.yml → Render deploy hook (aynı commit, ?ref=SHA)
+        → canlı sitede /health/live/ sürümü = commit SHA olana kadar beklenir
+        → sertifika (issuer/tarih), HSTS ve CSP başlıkları, HTTP→HTTPS yönlendirmesi doğrulanır
+```
+
+CI başarısızsa dağıtım yapılmaz. Render tarafında `autoDeploy: false` olduğu için yayın yalnızca bu hattan gelir.
+
+## Kurulum (bir kez)
+
+1. render.com → GitHub ile giriş → **New → Blueprint** → bu depo. Panelde istenen gizli değerler:
+   `DEMO_PASSWORD` (demo hesapların ortak parolası), `ADMIN_USERNAME`, `ADMIN_PASSWORD`.
+2. Servis sayfası → **Settings → Deploy Hook** URL'sini kopyala.
+3. GitHub → Settings → Environments → `production-render`:
+   secret `RENDER_DEPLOY_HOOK_URL`, variable `SITE_URL` (ör. `https://bitirme-projesi.onrender.com`).
+4. Actions → **CD - Render** → Run workflow (sonrakiler CI geçince otomatik).
+
+Parolalar loglara veya dosyaya yazılmaz; yönetici parolası `ensure_admin` komutuna stdin ile verilir.
+
+## Ücretsiz plan sınırları (dürüstçe)
+
+- Servis 15 dk trafik olmayınca uyur; ilk istek yaklaşık 1 dakika sürer. **Sunumdan birkaç dakika önce siteyi aç.**
+- Ücretsiz PostgreSQL oluşturulduktan 30 gün sonra sona erer (14 gün ek süre). Sunum tarihine göre
+  veritabanını yeniden oluşturmak gerekebilir; kalıcı üretim için ücretli plan ya da kendi sunucu kullanılır.
+- Tek instance çalışır; iki backend + yük dengeleme yalnızca Compose/VPS hedefinde vardır.
