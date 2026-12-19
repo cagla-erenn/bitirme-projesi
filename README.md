@@ -19,6 +19,8 @@ Yerel tek bilgisayar modu SQLite/HTTP kullanır. PostgreSQL/HTTPS kurulumu aşa�
 
 ## Canlı yayın
 
+**Canlı adres (HTTPS):** https://bitirme-projesi-eu2v.onrender.com/app/ — ücretsiz planda ilk açılış yaklaşık 1 dakika sürebilir.
+
 Herkese açık HTTPS yayını ve otomatik CD: [`docs/CANLI_YAYIN_RENDER.md`](docs/CANLI_YAYIN_RENDER.md). Kendi sunucuya kurulum: [`deploy/README.md`](deploy/README.md).
 
 ## V3.1 ana ekran (18 Aralık 2026)

@@ -1,5 +1,7 @@
 # Canlı yayın: Render (HTTPS + CI/CD)
 
+**Canlı adres:** https://bitirme-projesi-eu2v.onrender.com/app/ (Render, Frankfurt, ücretsiz plan)
+
 Danışmanın 6. (web sayfası – SSL) ve 7. (CI/CD pipeline) maddeleri için uygulama Render üzerinde
 herkese açık HTTPS adresiyle yayınlanır. Aynı kod iki farklı hedefe çıkarılabilir (3. madde):
 

@@ -18,11 +18,11 @@ jobs:
         ports: ['5432:5432']
         options: --health-cmd "pg_isready -U talep_ci" --health-interval 5s --health-timeout 5s --health-retries 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: npm
@@ -40,7 +40,7 @@ jobs:
       - run: playwright install --with-deps chromium
       - run: python scripts/browser_check.py
       - run: docker compose --env-file .env.example config --quiet
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: browser-verification
@@ -59,7 +59,7 @@ jobs:
         ports: ['5432:5432']
         options: --health-cmd "pg_isready -U talep" --health-interval 5s --health-timeout 5s --health-retries 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build compose images (backend, frontend/Caddy)
         run: |
           docker build -t ci-backend backend
