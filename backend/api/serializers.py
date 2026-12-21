@@ -1,14 +1,15 @@
 from rest_framework import serializers
 from workflow.models import WorkRequest, TestExecution, Defect
+from django.utils.translation import gettext as _
 
 
 class StrictSerializer(serializers.Serializer):
     def to_internal_value(self, data):
         if not isinstance(data, dict):
-            raise serializers.ValidationError('JSON nesnesi bekleniyor.')
+            raise serializers.ValidationError(_('JSON nesnesi bekleniyor.'))
         unknown = set(data) - set(self.fields)
         if unknown:
-            raise serializers.ValidationError({k: ['Bu alan kabul edilmiyor.'] for k in unknown})
+            raise serializers.ValidationError({k: [_('Bu alan kabul edilmiyor.')] for k in unknown})
         return super().to_internal_value(data)
 
 

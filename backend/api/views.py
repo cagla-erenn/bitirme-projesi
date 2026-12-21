@@ -23,6 +23,7 @@ from workflow.permissions import visible_requests, require_role, role, can_edit_
 from . import analytics, serializers as inputs
 from .presentation import user_data, request_data, requirement_data, case_data, execution_data, defect_data
 from .security import mutation
+from django.utils.translation import gettext as _
 
 User = get_user_model()
 ANALYSIS_FIELDS = ('objective', 'in_scope', 'out_of_scope', 'business_rules', 'assumptions', 'dependencies', 'risks')
@@ -64,9 +65,9 @@ def page_data(request, queryset, mapper, *, size=20):
         page = int(request.query_params.get('page', 1))
         page_size = int(request.query_params.get('page_size', size))
     except (ValueError, TypeError):
-        raise ValidationError('Sayfa ve sayfa boyutu sayı olmalıdır.')
+        raise ValidationError(_('Sayfa ve sayfa boyutu sayı olmalıdır.'))
     if page < 1 or not 1 <= page_size <= 100:
-        raise ValidationError('Sayfa en az 1, sayfa boyutu 1–100 arasında olmalıdır.')
+        raise ValidationError(_('Sayfa en az 1, sayfa boyutu 1–100 arasında olmalıdır.'))
     count = queryset.count()
     start = (page - 1) * page_size
     return {'results': [mapper(x) for x in queryset[start:start + page_size]],
@@ -86,7 +87,7 @@ def request_query(request):
         value = request.query_params.get(name)
         if value:
             if value not in choices:
-                raise ValidationError({name: ['Geçersiz filtre.']})
+                raise ValidationError({name: [_('Geçersiz filtre.')]})
             qs = qs.filter(**{name: value})
     return qs
 
@@ -107,7 +108,7 @@ class LoginView(APIView):
         data = validate(inputs.LoginInput, request.data)
         user = authenticate(request, username=data['username'], password=data['password'])
         if user is None or not role(user):
-            raise AuthenticationFailed('Kullanıcı adı veya parola geçersiz.')
+            raise AuthenticationFailed(_('Kullanıcı adı veya parola geçersiz.'))
         login(request, user)
         return Response({'user': user_data(user), 'csrf_token': get_token(request)})
 
@@ -200,7 +201,7 @@ class RequestDetailView(APIView):
     def patch(self, request, pk):
         item = visible_item(request, pk)
         if not can_edit_request(request.user, item):
-            raise PermissionDenied('Bu talebi düzenleme yetkiniz yok.')
+            raise PermissionDenied(_('Bu talebi düzenleme yetkiniz yok.'))
         advanced = role(request.user) in ('analyst', 'manager')
         data = validate(inputs.RequestEditInput, request.data, advanced=advanced)
         revision = data.pop('revision')
@@ -220,7 +221,7 @@ class StatusView(APIView):
         # Role checks also run on receipt replay.
         r = role(request.user)
         if r not in ('analyst', 'manager', 'developer'):
-            raise PermissionDenied('Durum değiştirme yetkiniz yok.')
+            raise PermissionDenied(_('Durum değiştirme yetkiniz yok.'))
         return mutation(request, lambda: request_data(services.change_status(request.user, pk, data['status'],
                                                                             expected_revision=data['revision']), request.user, detail=True))
 
@@ -265,7 +266,7 @@ class RequirementDetailView(APIView):
         data = validate(inputs.RequirementInput, request.data)
         version = data.pop('version', None)
         if version is None:
-            raise ValidationError({'version': ['Sürüm zorunludur.']})
+            raise ValidationError({'version': [_('Sürüm zorunludur.')]})
         return mutation(request, lambda: requirement_data(services.save_requirement(request.user, req.work_request_id, data, pk=pk, version=version)))
 
 
@@ -293,7 +294,7 @@ class CaseDetailView(APIView):
         data = validate(inputs.CaseInput, request.data)
         version = data.pop('version', None)
         if version is None:
-            raise ValidationError({'version': ['Sürüm zorunludur.']})
+            raise ValidationError({'version': [_('Sürüm zorunludur.')]})
         req_version = data.pop('requirement_version')
         return mutation(request, lambda: case_data(services.save_case(request.user, case.requirement_id, data,
                                                                      pk=pk, version=version, requirement_version=req_version)))
@@ -330,7 +331,7 @@ class DefectListView(APIView):
         status = request.query_params.get('status')
         if status:
             if status not in Defect.Status.values:
-                raise ValidationError({'status': ['Geçersiz durum.']})
+                raise ValidationError({'status': [_('Geçersiz durum.')]})
             qs = qs.filter(status=status)
         return Response(page_data(request, qs, defect_data))
 
@@ -368,7 +369,7 @@ class FixView(APIView):
     def post(self, request, pk):
         defect = visible_defect(request, pk)
         if not (role(request.user) == 'developer' and defect.assigned_to_id == request.user.pk):
-            raise PermissionDenied('Düzeltme bildirme yetkiniz yok.')
+            raise PermissionDenied(_('Düzeltme bildirme yetkiniz yok.'))
         data = validate(inputs.FixInput, request.data)
         return mutation(request, lambda: defect_data(services.submit_fix(request.user, pk, data['fix_notes'], expected_revision=data['revision'])))
 
@@ -428,7 +429,7 @@ def csv_response(name, rows):
 
 class RequestCsvView(APIView):
     def get(self, request):
-        rows = [['Talep', 'Başlık', 'Öncelik', 'Durum', 'Oluşturan', 'Geliştirici', 'Tarih']]
+        rows = [[_('Talep'), _('Başlık'), _('Öncelik'), _('Durum'), _('Oluşturan'), _('Geliştirici'), _('Tarih')]]
         rows += [[f'İT-{x.pk}', x.title, x.priority, x.status, x.created_by.username,
                   x.assigned_to.username if x.assigned_to else '', x.created_at.isoformat()] for x in request_query(request)[:10000]]
         return csv_response('talepler', rows)
@@ -437,7 +438,7 @@ class RequestCsvView(APIView):
 class TraceCsvView(TraceabilityView):
     def get(self, request, pk):
         data = super().get(request, pk).data
-        rows = [['Talep', 'Gereksinim', 'G sürümü', 'Senaryo', 'TS sürümü', 'Güncel durum', 'Son test', 'Hatalar']]
+        rows = [[_('Talep'), _('Gereksinim'), _('G sürümü'), _('Senaryo'), _('TS sürümü'), _('Güncel durum'), _('Son test'), _('Hatalar')]]
         for row in data['rows']:
             case = row['case'];run = row['latest_execution']
             rows.append([f'İT-{pk}', row['requirement']['title'], row['requirement']['version'],

@@ -6,6 +6,7 @@ from rest_framework.authentication import SessionAuthentication as BaseSessionAu
 from rest_framework.response import Response
 from .errors import ConflictError
 from .models import MutationReceipt
+from django.utils.translation import gettext as _
 
 
 class SessionAuthentication(BaseSessionAuthentication):
@@ -28,7 +29,7 @@ def mutation(request, operation, *, success_status=200):
                                                                  defaults={'fingerprint': fingerprint})
         if not created:
             if receipt.fingerprint != fingerprint:
-                raise ConflictError('Aynı işlem anahtarı farklı bir istek için kullanılmış.')
+                raise ConflictError(_('Aynı işlem anahtarı farklı bir istek için kullanılmış.'))
             return Response(receipt.response, status=receipt.response_status,
                             headers={'Idempotency-Replayed': 'true'})
         data = operation()

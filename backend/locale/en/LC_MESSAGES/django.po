@@ -53,6 +53,9 @@ msgstr "Steps"
 msgid "Aktif"
 msgstr "Active"
 
+msgid "Alanları kontrol edin."
+msgstr "Check the fields."
+
 msgid "Amaç"
 msgstr "Objective"
 
@@ -64,6 +67,9 @@ msgstr "Analyst / Tester"
 
 msgid "Analiz alanlarını düzenle"
 msgstr "Edit analysis fields"
+
+msgid "Analiz sorumlusu"
+msgstr "Analysis owner"
 
 msgid "Analizde"
 msgstr "In analysis"
@@ -77,8 +83,17 @@ msgstr "The assignee must be an active developer."
 msgid "Atanan geliştirici"
 msgstr "Assigned developer"
 
+msgid "Atanan geliştirici çalışmaya başladı."
+msgstr "The assigned developer started work."
+
+msgid "Atanan geliştirici önce çalışmaya başlamalı."
+msgstr "The assigned developer must start work first."
+
 msgid "Atanmadı"
 msgstr "Unassigned"
+
+msgid "Aynı işlem anahtarı farklı bir istek için kullanılmış."
+msgstr "The same idempotency key was used for a different request."
 
 msgid "Ayrıntılı analiz"
 msgstr "Detailed analysis"
@@ -88,6 +103,9 @@ msgstr "Open"
 
 msgid "Açık ve yeniden test bekleyen"
 msgstr "Open and awaiting retest"
+
+msgid "Açık veya yeniden test bekleyen hatalar var."
+msgstr "There are open defects or defects awaiting retest."
 
 msgid "Açıklama"
 msgstr "Description"
@@ -116,6 +134,18 @@ msgstr "Changing the title, description or analysis makes previous test results 
 msgid "Beklenen sonuç"
 msgstr "Expected result"
 
+msgid "Bir geliştirici seçin."
+msgstr "Select a developer."
+
+msgid "Bir sorumlu seçin."
+msgstr "Select an owner."
+
+msgid "Bu alan kabul edilmiyor."
+msgstr "This field is not accepted."
+
+msgid "Bu aşama başka bir kullanıcıya atanmış. Kaydı yalnızca sorumlu kişi değiştirebilir."
+msgstr "This stage is assigned to another user. Only the responsible person can change the record."
+
 msgid "Bu durum değişikliği için yetkiniz yok."
 msgstr "You do not have permission to change this status."
 
@@ -137,11 +167,20 @@ msgstr "You do not have permission to perform this action"
 msgid "Bu işlem için yetkiniz yok."
 msgstr "You do not have permission to perform this action."
 
+msgid "Bu kullanıcı adı kullanılıyor."
+msgstr "This username is already in use."
+
 msgid "Bu rapor kayıtlı manuel test sonuçlarını özetler. Testin gerçek uygulamada doğru yapıldığına ilişkin bağımsız bir doğrulama değildir."
 msgstr "This report summarizes recorded manual test results. It is not an independent verification of how the test was performed in the target application."
 
 msgid "Bu talebe erişiminiz yok."
 msgstr "You do not have access to this request."
+
+msgid "Bu talebi düzenleme yetkiniz yok."
+msgstr "You are not allowed to edit this request."
+
+msgid "Bu çalışma zaten başlatılmış."
+msgstr "Work has already been started."
 
 msgid "CSV indir"
 msgstr "Download CSV"
@@ -154,6 +193,9 @@ msgstr "Choose language"
 
 msgid "Durum"
 msgstr "Status"
+
+msgid "Durum değiştirme yetkiniz yok."
+msgstr "You are not allowed to change the status."
 
 msgid "Durum geçişleri ve tamamlama koşulları sunucuda denetlenir."
 msgstr "Status transitions and completion rules are checked on the server."
@@ -173,6 +215,9 @@ msgstr "A fix description is required."
 msgid "Düzeltme bildir"
 msgstr "Submit fix"
 
+msgid "Düzeltme bildirme yetkiniz yok."
+msgstr "You are not allowed to submit a fix."
+
 msgid "Düzeltme güncellenmiş. Sayfayı yenileyip güncel düzeltmeyi test edin."
 msgstr "The fix has changed. Refresh the page and test the current fix."
 
@@ -188,6 +233,9 @@ msgstr "The fix was submitted for retesting. The defect can be closed after a su
 msgid "Düzeltmeler ve yeniden test"
 msgstr "Fixes and retesting"
 
+msgid "Düzeltmeyi yalnızca hatanın atandığı geliştirici bildirebilir."
+msgstr "Only the developer assigned to the defect can submit a fix."
+
 msgid "Düzenle"
 msgstr "Edit"
 
@@ -196,6 +244,9 @@ msgstr "Low"
 
 msgid "Ekip yorumları"
 msgstr "Team comments"
+
+msgid "En az bir gereksinim tanımlanmalı."
+msgstr "Define at least one requirement."
 
 msgid "En son 100 işlem gösterilir. Kayıtlar uygulama üzerinden değiştirilemez."
 msgstr "The latest 100 actions are shown. History cannot be edited through the application."
@@ -218,6 +269,9 @@ msgstr "G / TS version"
 msgid "G sürümü"
 msgstr "G version"
 
+msgid "G-{v0}: En az bir test senaryosu gerekli."
+msgstr "G-{v0}: At least one test case is required."
+
 msgid "G-{v0}: Gereksinim {v1} (v{v2})."
 msgstr "G-{v0}: Requirement {v1} (v{v2})."
 
@@ -239,8 +293,20 @@ msgstr "Assign developer"
 msgid "Geliştirmede"
 msgstr "In development"
 
+msgid "Geliştirmeye geçmeden önce analiz amacını doldurun."
+msgstr "Fill in the analysis objective before moving to development."
+
+msgid "Geliştirmeye geçmeden önce geliştirici atayın."
+msgstr "Assign a developer before moving to development."
+
 msgid "Geliştirmeye geçmeden önce gereksinim ekleyin."
 msgstr "Add a requirement before moving to development."
+
+msgid "Geliştirmeye geçmeden önce kapsam içini doldurun."
+msgstr "Fill in the in-scope items before moving to development."
+
+msgid "Geliştirmeye geçmeden önce test sorumlusu atayın."
+msgstr "Assign a test owner before moving to development."
 
 msgid "Genel bakış"
 msgstr "Overview"
@@ -287,6 +353,12 @@ msgstr "Requirement–test–defect matrix"
 msgid "Gerçekleşen sonuç"
 msgstr "Actual result"
 
+msgid "Geçersiz durum."
+msgstr "Invalid status."
+
+msgid "Geçersiz filtre."
+msgstr "Invalid filter."
+
 msgid "Geçmiş test sonuçları değiştirilemez. Yeni sonuç kaydedin."
 msgstr "Previous test results cannot be edited. Record a new execution."
 
@@ -328,6 +400,9 @@ msgstr "Current tests have passed; there are no unresolved defects."
 
 msgid "Güncellenme tarihi"
 msgstr "Updated at"
+
+msgid "Güvenlik doğrulaması geçersiz. Sayfayı yenileyin."
+msgstr "Security verification failed. Refresh the page."
 
 msgid "H-{v0}: Düzeltme #{v1} yeniden teste gönderildi. Açıklama: {v2}"
 msgstr "H-{v0}: Fix #{v1} submitted for retest. Description: {v2}"
@@ -392,6 +467,9 @@ msgstr "Defects are created from failed test executions."
 msgid "Hata, başarısız TÇ-{v0} sonucuna bağlanacak."
 msgstr "The defect will be linked to failed execution TÇ-{v0}."
 
+msgid "Hatalar"
+msgstr "Defects"
+
 msgid "Hedef uygulamada manuel uyguladığınız testte ne gözlemlediğinizi yazın."
 msgstr "Describe what you observed while manually testing the target application."
 
@@ -437,6 +515,9 @@ msgstr "Your account role does not allow this action."
 msgid "Hesap aktif"
 msgstr "Account active"
 
+msgid "JSON nesnesi bekleniyor."
+msgstr "A JSON object is expected."
+
 msgid "Kabul kriteri"
 msgstr "Acceptance criterion"
 
@@ -476,6 +557,9 @@ msgstr "Record not found"
 msgid "Kayıt mevcut olmayabilir veya hesabınızın erişimine açık değildir."
 msgstr "The record may not exist or may not be accessible to your account."
 
+msgid "Kendi yönetici yetkinizi veya aktifliğinizi kaldıramazsınız."
+msgstr "You cannot remove your own administrator role or deactivate your account."
+
 msgid "Kritik"
 msgstr "Critical"
 
@@ -484,6 +568,9 @@ msgstr "User"
 
 msgid "Kullanıcı adı"
 msgstr "Username"
+
+msgid "Kullanıcı adı veya parola geçersiz."
+msgstr "Username or password is invalid."
 
 msgid "Kullanıcı kaydedildi."
 msgstr "The user was saved."
@@ -548,6 +635,12 @@ msgstr "No role"
 msgid "Sayfa"
 msgstr "Page"
 
+msgid "Sayfa en az 1, sayfa boyutu 1–100 arasında olmalıdır."
+msgstr "Page must be at least 1 and page size between 1 and 100."
+
+msgid "Sayfa ve sayfa boyutu sayı olmalıdır."
+msgstr "Page and page size must be numbers."
+
 msgid "Senaryo"
 msgstr "Test case"
 
@@ -587,6 +680,9 @@ msgstr "Latest status"
 msgid "Son iş talepleri"
 msgstr "Recent work requests"
 
+msgid "Son test"
+msgstr "Latest test"
+
 msgid "Son test kaydı"
 msgstr "Latest test execution"
 
@@ -611,6 +707,12 @@ msgstr "Execution TS version"
 msgid "Sonuç kaydetmek için iş talebi Testte durumuna geçirilmelidir."
 msgstr "Move the work request to Testing before recording results."
 
+msgid "Sorumlu değişikliği gerekçesi zorunludur."
+msgstr "A reason is required to change the owner."
+
+msgid "Sorumlu değiştirildi: kullanıcı #{v0} → #{v1}. Gerekçe: {v2}"
+msgstr "Owner changed: user #{v0} → #{v1}. Reason: {v2}"
+
 msgid "Soyad"
 msgstr "Last name"
 
@@ -626,6 +728,9 @@ msgstr "Workflow control"
 msgid "Süreçlerinizi takip edin"
 msgstr "Track your workflow"
 
+msgid "Sürüm zorunludur."
+msgstr "Version is required."
+
 msgid "Sürümler"
 msgstr "Versions"
 
@@ -638,11 +743,17 @@ msgstr "FROM REQUEST TO VERIFICATION"
 msgid "TS sürümü"
 msgstr "TS version"
 
+msgid "TS-{v0}"
+msgstr "TS-{v0}"
+
 msgid "TS-{v0}: Test senaryosu {v1} (v{v2})."
 msgstr "TS-{v0}: Test case {v1} (v{v2})."
 
 msgid "TS-{v0}: {v1} (TÇ-{v2}, senaryo v{v3}, gereksinim v{v4})."
 msgstr "TS-{v0}: {v1} (TÇ-{v2}, case v{v3}, requirement v{v4})."
+
+msgid "TS-{v0}: {v1}."
+msgstr "TS-{v0}: {v1}."
 
 msgid "TS-{v0}: {v1}. Testi hedef uygulamada manuel uygulayın. Sonuç geçmişi değiştirilemez."
 msgstr "TS-{v0}: {v1}. Apply the test manually in the target application. Result history cannot be edited."
@@ -652,6 +763,9 @@ msgstr "Write a question, clarification or team note about this request."
 
 msgid "Talebi düzenle"
 msgstr "Edit request"
+
+msgid "Talebin analiz sorumlusu başka bir kullanıcı."
+msgstr "Another user is the analysis owner of this request."
 
 msgid "Talep"
 msgstr "Request"
@@ -664,6 +778,9 @@ msgstr "Request / analysis details updated."
 
 msgid "Talep ara…"
 msgstr "Search requests…"
+
+msgid "Talep başka bir kullanıcı tarafından güncellendi. Yeni veriyi yükleyin."
+msgstr "The request was updated by another user. Load the new data."
 
 msgid "Talep bu aşamada sizin tarafınızdan değiştirilemez."
 msgstr "You cannot edit the request at this stage."
@@ -758,6 +875,12 @@ msgstr "Record test result"
 msgid "Test sonucu kaydetmek için talep Testte durumunda olmalı."
 msgstr "The request must be in Testing to record a result."
 
+msgid "Test sorumlusu"
+msgstr "Test owner"
+
+msgid "Test sorumlusu aktif bir analist veya yönetici olmalıdır."
+msgstr "The test owner must be an active analyst or manager."
+
 msgid "Test çalıştırma geçmişi"
 msgstr "Test execution history"
 
@@ -766,6 +889,9 @@ msgstr "Add a test case for every requirement before moving to testing."
 
 msgid "Testte"
 msgstr "Testing"
+
+msgid "TÇ-{v0}"
+msgstr "TÇ-{v0}"
 
 msgid "Tüm durumlar"
 msgstr "All statuses"
@@ -818,11 +944,17 @@ msgstr "New work request"
 msgid "Yeni kullanıcı"
 msgstr "New user"
 
+msgid "Yeni kullanıcı için parola girin."
+msgstr "Enter a password for the new user."
+
 msgid "Yeni kullanıcı için zorunludur. Düzenlemede boş bırakılırsa parola korunur."
 msgstr "Required for a new user. Leave blank when editing to keep the current password."
 
 msgid "Yeni parola"
 msgstr "New password"
+
+msgid "Yeni talep, analist tarafından Analizi üstlen işlemiyle alınmalıdır."
+msgstr "A new request must be taken over by an analyst with the Claim analysis action."
 
 msgid "Yeni test senaryosu"
 msgstr "New test case"
@@ -844,6 +976,9 @@ msgstr "Retest required"
 
 msgid "Yeniden test için talep Testte durumuna geçirilmelidir."
 msgstr "Move the request to Testing before retesting."
+
+msgid "Yerel demo"
+msgstr "Local demo"
 
 msgid "Yok"
 msgstr "None"
@@ -941,6 +1076,9 @@ msgstr "· v"
 msgid "· İzlenebilirlik raporu"
 msgstr "· Traceability report"
 
+msgid "Çalışma yalnızca Geliştirmede aşamasında başlatılabilir."
+msgstr "Work can only be started in the Development stage."
+
 msgid "Çalıştırma"
 msgstr "Execution"
 
@@ -979,6 +1117,9 @@ msgstr "Linked defects"
 
 msgid "İlk kurulumdaki örnek hesaplar DEMO_HESAPLARI.txt dosyasına yazılır."
 msgstr "Example account credentials are written to DEMO_HESAPLARI.txt during the first installation."
+
+msgid "İstek geçersiz."
+msgstr "The request is invalid."
 
 msgid "İzlenebilirlik raporu"
 msgstr "Traceability report"
@@ -1048,34 +1189,4 @@ msgstr "← İT-"
 
 msgid "← İş talepleri"
 msgstr "← Work requests"
-
-msgid "Açık veya yeniden test bekleyen hatalar var."
-msgstr "There are open defects or defects awaiting retest."
-
-msgid "Bu kullanıcı adı kullanılıyor."
-msgstr "This username is already in use."
-
-msgid "En az bir gereksinim tanımlanmalı."
-msgstr "Define at least one requirement."
-
-msgid "G-{v0}: En az bir test senaryosu gerekli."
-msgstr "G-{v0}: At least one test case is required."
-
-msgid "Kendi yönetici yetkinizi veya aktifliğinizi kaldıramazsınız."
-msgstr "You cannot remove your own administrator role or deactivate your account."
-
-msgid "TS-{v0}"
-msgstr "TS-{v0}"
-
-msgid "TS-{v0}: {v1}."
-msgstr "TS-{v0}: {v1}."
-
-msgid "TÇ-{v0}"
-msgstr "TÇ-{v0}"
-
-msgid "Yeni kullanıcı için parola girin."
-msgstr "Enter a password for the new user."
-
-msgid "Yerel demo"
-msgstr "Local demo"
 

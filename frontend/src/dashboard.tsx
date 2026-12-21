@@ -11,12 +11,17 @@ import type {ReactNode} from 'react'
 
 const STAGES = ['new', 'analysis', 'development', 'testing', 'completed']
 
+/** Turkish writes the percent sign first (%26), English after the number (26%). */
+export function percent(value: number, language: string) {
+  return language === 'tr' ? `%${value}` : `${value}%`
+}
+
 function Delta({current, previous}: {current: number; previous: number}) {
-  const {t} = useApp()
+  const {t, language} = useApp()
   if (!previous && !current) return <span className="delta flat">—</span>
   const diff = previous ? Math.round(100 * (current - previous) / previous) : 100
   const cls = diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat'
-  return <span className={'delta ' + cls} title={t('Önceki 7 güne göre', 'Compared with the previous 7 days')}>{diff > 0 ? '▲' : diff < 0 ? '▼' : '•'} %{Math.abs(diff)}</span>
+  return <span className={'delta ' + cls} title={t('Önceki 7 güne göre', 'Compared with the previous 7 days')}>{diff > 0 ? '▲' : diff < 0 ? '▼' : '•'} {percent(Math.abs(diff), language)}</span>
 }
 
 function Kpi({title, value, hint, icon, tone, spark, color, extra}: {title: string; value: string | number; hint: string; icon: string; tone: string; spark?: number[]; color?: string; extra?: ReactNode}) {
@@ -58,7 +63,7 @@ export function DashboardPage() {
         <div className="hero-side">
           <div className="hero-ring">
             <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" className="ring-bg"/><circle cx="60" cy="60" r="50" className="ring-fg" strokeDasharray={`${3.1416 * 100 * completion / 100} 400`} transform="rotate(-90 60 60)"/></svg>
-            <div><strong>%{completion}</strong><span>{t('tamamlanma', 'completed')}</span></div>
+            <div><strong>{percent(completion, language)}</strong><span>{t('tamamlanma', 'completed')}</span></div>
           </div>
           <ul className="hero-stats">
             <li><strong>{open}</strong><span>{t('açık talep', 'open requests')}</span></li>
@@ -70,7 +75,7 @@ export function DashboardPage() {
 
       <div className="metrics">
         <Kpi title={t('İş talepleri', 'Work requests')} value={d.requests} hint={`${d.completed} ${t('tamamlandı', 'completed')}`} icon="requests" tone="teal" spark={d.trend.map(p => p.created)} color="#127c70"/>
-        <Kpi title={t('Güncel test başarısı', 'Current pass rate')} value={`%${d.pass_rate}`} hint={`${tc.passed} / ${tc.total} ${t('senaryo', 'cases')}`} icon="check" tone="blue" spark={d.trend.map(p => p.passed)} color={COLORS.passed}/>
+        <Kpi title={t('Güncel test başarısı', 'Current pass rate')} value={percent(d.pass_rate, language)} hint={`${tc.passed} / ${tc.total} ${t('senaryo', 'cases')}`} icon="check" tone="blue" spark={d.trend.map(p => p.passed)} color={COLORS.passed}/>
         <Kpi title={t('Açık hatalar', 'Unresolved defects')} value={d.unresolved} hint={`${d.retest_waiting} ${t('yeniden test bekliyor', 'awaiting retest')}`} icon="defect" tone="orange" spark={d.trend.map(p => p.failed)} color={COLORS.failed}/>
         <Kpi title={t('Haftalık işlem', 'Weekly activity')} value={d.activity_week.current} hint={t('son 7 gün ', 'last 7 days ')} extra={<Delta {...d.activity_week}/>} icon="clock" tone="purple" spark={d.trend.map(p => p.activity)} color="#9c80c7"/>
       </div>
@@ -100,7 +105,7 @@ export function DashboardPage() {
 
       <div className="dashboard-grid three">
         <Panel title={t('Test sağlığı', 'Test health')}>
-          <Gauge value={d.pass_rate} label={t('güncel başarı', 'current pass rate')}/>
+          <Gauge value={d.pass_rate} text={percent(d.pass_rate, language)} label={t('güncel başarı', 'current pass rate')}/>
           <StackBar parts={['passed', 'failed', 'blocked', 'pending', 'stale'].map(k => ({key: k, label: label(k, language), value: tc[k] ?? 0}))}/>
           <ul className="legend compact">{['passed', 'failed', 'blocked', 'pending', 'stale'].map(k => <li key={k}><span className="legend-dot" style={{background: COLORS[k]}}/>{label(k, language)}<strong>{tc[k] ?? 0}</strong></li>)}</ul>
         </Panel>

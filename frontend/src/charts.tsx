@@ -96,13 +96,13 @@ export function Sparkline({values, color = '#127c70'}: {values: number[]; color?
 }
 
 /** Yarım daire gösterge (ör. test başarı oranı). */
-export function Gauge({value, label}: {value: number; label: string}) {
+export function Gauge({value, label, text}: {value: number; label: string; text?: string}) {
   const r = 70, c = Math.PI * r, v = Math.max(0, Math.min(100, value))
   const color = v >= 80 ? COLORS.passed : v >= 50 ? COLORS.blocked : COLORS.failed
-  return <svg className="gauge" viewBox="0 0 180 104" role="img" aria-label={`${label}: %${v}`}>
+  return <svg className="gauge" viewBox="0 0 180 104" role="img" aria-label={`${label}: ${text ?? `%${v}`}`}>
     <path d="M20 94 A70 70 0 0 1 160 94" fill="none" stroke="#eef2f4" strokeWidth="16" strokeLinecap="round"/>
     <path d="M20 94 A70 70 0 0 1 160 94" fill="none" stroke={color} strokeWidth="16" strokeLinecap="round" strokeDasharray={`${c * v / 100} ${c}`} className="gauge-arc"/>
-    <text x="90" y="82" textAnchor="middle" className="gauge-value">%{v}</text>
+    <text x="90" y="82" textAnchor="middle" className="gauge-value">{text ?? `%${v}`}</text>
     <text x="90" y="100" textAnchor="middle" className="donut-label">{label}</text>
   </svg>
 }
