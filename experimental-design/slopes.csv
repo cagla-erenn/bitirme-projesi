@@ -1,0 +1,10 @@
+topology,algorithm,measured_slope,model_slope
+sparse,BFS,1.328,1.000
+sparse,Dijkstra (heap),1.243,1.146
+sparse,Dijkstra (array),2.097,1.995
+medium,BFS,2.216,1.484
+medium,Dijkstra (heap),1.907,1.630
+medium,Dijkstra (array),2.057,1.984
+dense,BFS,2.644,1.991
+dense,Dijkstra (heap),2.489,2.137
+dense,Dijkstra (array),2.286,2.000

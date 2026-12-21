@@ -149,3 +149,7 @@ Gerçek satır kilidi testleri SQLite'ta atlanır. PostgreSQL `DATABASE_URL` ile
 | `docs/verification/` | Bu sürümün test çıktıları ve kurgusal verili ekran kanıtları |
 
 Python, TypeScript/JavaScript, HTML/CSS ve SQL kullanılır; Java kullanılmaz. Tez bu kaynak paketinde güncellenmemiştir.
+
+## Other coursework
+
+- [`experimental-design/`](experimental-design/) – Experimental Design Project: time complexity of BFS and Dijkstra (heap vs array) on sparse and dense graphs. Independent of the application above.

@@ -1,0 +1,31 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam ArrowColor #2F4F57
+skinparam rectangle {
+  BackgroundColor #EEF6F5
+  BorderColor #13575A
+  RoundCorner 8
+}
+skinparam file {
+  BackgroundColor #FFF6E8
+  BorderColor #8A6D2B
+}
+rectangle "Parameters\nV ∈ {250 … 4000}\ntopology, seed" as P
+rectangle "graph_generator.py\nspanning tree +\nrandom edges,\nweights 1–100" as G
+rectangle "verify.py\n45 correctness\nchecks" as C
+rectangle "algorithms.py\nBFS · Dijkstra (heap)\n· Dijkstra (array)" as A
+rectangle "benchmark.py /\ndensity_sweep.py\nwarm-up + 5 timed runs\nperf_counter, gc off" as B
+file "results_raw.csv\nresults.csv\ndensity_sweep.csv" as R
+rectangle "analyze.py\nmeans, SD, c, slopes" as N
+file "summary.csv\nslopes.csv\nfigures (.png)" as O
+P -right-> G
+G -right-> C
+C -right-> A
+A -down-> B
+B -left-> R
+R -left-> N
+N -left-> O
+@enduml
